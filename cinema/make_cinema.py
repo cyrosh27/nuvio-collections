@@ -1,7 +1,8 @@
 """Draw the "Cinema"-look folder covers: a TMDB backdrop, darkened, with the folder title.
 
 Reads cinema/spec.json (written by build_collections.py in the streaming-setup project) and
-writes cinema/<collection>/<slug>-cover.jpg. Each folder keeps its picture for one period
+writes cinema/<collection>/<slug>-cover.jpg. Entries with "wall" also get a 1920x1080
+poster wall of the folder's titles (the large image), redrawn with the cover. Each folder keeps its picture for one period
 (14 days); in a new period it takes the most popular title it did not use recently.
 The pick is kept in cinema/state.json, so runs inside one period change nothing.
 
@@ -67,8 +68,8 @@ def fetch_bytes(url):
             time.sleep(2 * (attempt + 1))
 
 
-def candidates(entry):
-    """Popular titles for the folder, best first, as (media, id, backdrop_path)."""
+def results(entry):
+    """Popular TMDB results for the folder, best first."""
     src = entry["source"]
     media = src["media"]
     out = []
@@ -87,8 +88,49 @@ def candidates(entry):
                            **{"vote_count.gte": min_votes}, **base).get("results", [])
             if len([r for r in out if r.get("backdrop_path")]) >= 5:
                 break
+    return out
+
+
+def candidates(entry):
+    """Popular titles for the folder, best first, as (media, id, backdrop_path)."""
+    media = entry["source"]["media"]
     return [(r.get("media_type", media), r["id"], r["backdrop_path"])
-            for r in out if r.get("backdrop_path")]
+            for r in results(entry) if r.get("backdrop_path")]
+
+
+def poster_wall(posters, dest, WW=1920, WH=1080):
+    """Slanted, staggered wall of posters fading into black on the left (same look as the
+    streaming backdrops)."""
+    pw, ph, gap, cols, rows = 210, 315, 18, 11, 7
+    wall = Image.new("RGB", (cols * (pw + gap), rows * (ph + gap)), (10, 10, 12))
+    cache, i = {}, 0
+    for r in range(rows):
+        for c in range(cols):
+            name = posters[i % len(posters)]
+            if name not in cache:
+                data = fetch_bytes("https://image.tmdb.org/t/p/w342" + name)
+                cache[name] = Image.open(io.BytesIO(data)).convert("RGB").resize((pw, ph))
+            off = (ph // 2) if c % 2 else 0
+            wall.paste(cache[name], (c * (pw + gap), r * (ph + gap) - off))
+            i += 1
+    wall = wall.rotate(14, resample=Image.BICUBIC, expand=True, fillcolor=(10, 10, 12))
+    cx, cy = wall.width // 2, wall.height // 2
+    img = wall.crop((cx - WW // 2 + 260, cy - WH // 2, cx + WW // 2 + 260, cy + WH // 2))
+    img = Image.blend(img, Image.new("RGB", (WW, WH), (0, 0, 0)), 0.45)
+    fade = Image.linear_gradient("L").rotate(-90).resize((WW, WH))  # 255 left -> 0 right
+    fade = fade.point(lambda v: int(255 * max(0.0, (v / 255 - 0.3) / 0.7) ** 0.8))
+    img = Image.composite(Image.new("RGB", (WW, WH), (8, 8, 10)), img, fade)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_suffix(".tmp.jpg")
+    img.save(tmp, quality=86, optimize=True)
+    os.replace(tmp, dest)
+
+
+def draw_wall(entry):
+    posters = list(dict.fromkeys(r["poster_path"] for r in results(entry) if r.get("poster_path")))
+    if len(posters) < 8:
+        raise RuntimeError(f"only {len(posters)} posters for the wall")
+    poster_wall(posters[:40], HERE.parent / entry["wall"])
 
 
 def textless_backdrop(media, tmdb_id, fallback):
@@ -161,7 +203,8 @@ def main():
     def is_due(entry):
         st = state.get(f"{entry['collection']}/{entry['slug']}", {})
         return (args.force or st.get("period") != period
-                or not (HERE.parent / entry["path"]).exists())
+                or not (HERE.parent / entry["path"]).exists()
+                or ("wall" in entry and not (HERE.parent / entry["wall"]).exists()))
 
     # a picture is used by one folder only: keep the picks of folders that stay as they are
     taken = {state[f"{e['collection']}/{e['slug']}"].get("pick") for e in spec
@@ -180,7 +223,8 @@ def main():
             used = set(st["history"])
             pool = [c for c in pool if f"{c[0]}:{c[1]}" not in taken] or pool
             fresh = [c for c in pool if f"{c[0]}:{c[1]}" not in used]
-            if not fresh and dest.exists() and not args.force:
+            wall_ok = "wall" not in entry or (HERE.parent / entry["wall"]).exists()
+            if not fresh and dest.exists() and wall_ok and not args.force:
                 st["period"] = period  # nothing new to show: keep the current cover
                 taken.add(st.get("pick"))
                 continue
@@ -189,12 +233,16 @@ def main():
                 path = textless_backdrop(media, tmdb_id, back)
                 draw(fetch_bytes(IMG + path), entry["title"], dest)
                 changed += 1
+                if "wall" in entry:
+                    draw_wall(entry)
+            elif "wall" in entry and not (HERE.parent / entry["wall"]).exists():
+                draw_wall(entry)
             st.update(period=period, pick=f"{media}:{tmdb_id}")
             taken.add(st["pick"])
             st["history"] = ([st["pick"]] + [h for h in st["history"] if h != st["pick"]])[:HISTORY]
         except Exception as e:  # one folder failing must not stop the others
             print(f"{key}: {e}", file=sys.stderr)
-        if not dest.exists():
+        if not dest.exists() or ("wall" in entry and not (HERE.parent / entry["wall"]).exists()):
             missing.append(key)
 
     STATE.write_text(json.dumps(state, indent=1, sort_keys=True), encoding="utf-8")

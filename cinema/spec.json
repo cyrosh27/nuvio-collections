@@ -8,7 +8,8 @@
    "kind": "list",
    "media": "movie",
    "path": "movie/now_playing"
-  }
+  },
+  "wall": "cinema/discover/new-movies-backdrop.jpg"
  },
  {
   "collection": "discover",
@@ -19,7 +20,8 @@
    "kind": "list",
    "media": "tv",
    "path": "tv/on_the_air"
-  }
+  },
+  "wall": "cinema/discover/new-series-backdrop.jpg"
  },
  {
   "collection": "discover",
@@ -30,7 +32,8 @@
    "kind": "list",
    "media": "movie",
    "path": "trending/movie/week"
-  }
+  },
+  "wall": "cinema/discover/trending-movies-backdrop.jpg"
  },
  {
   "collection": "discover",
@@ -41,7 +44,8 @@
    "kind": "list",
    "media": "tv",
    "path": "trending/tv/week"
-  }
+  },
+  "wall": "cinema/discover/trending-tv-backdrop.jpg"
  },
  {
   "collection": "discover",
@@ -56,7 +60,8 @@
     "withWatchProviders": "8|119|1899|337|350|1773|63|11|283|452|1900",
     "withoutGenres": "99"
    }
-  }
+  },
+  "wall": "cinema/discover/top-movies-backdrop.jpg"
  },
  {
   "collection": "discover",
@@ -71,7 +76,8 @@
     "withWatchProviders": "8|119|1899|337|350|1773|63|11|283|452|1900",
     "withoutKeywords": "210024"
    }
-  }
+  },
+  "wall": "cinema/discover/top-series-backdrop.jpg"
  },
  {
   "collection": "genres",
