@@ -1,6 +1,18 @@
 [
  {
   "collection": "discover",
+  "slug": "for-you",
+  "title": "For You",
+  "path": "cinema/discover/for-you-cover.jpg",
+  "source": {
+   "kind": "list",
+   "media": "movie",
+   "path": "trending/movie/day"
+  },
+  "wall": "cinema/discover/for-you-backdrop.jpg"
+ },
+ {
+  "collection": "discover",
   "slug": "new-movies",
   "title": "New Movies",
   "path": "cinema/discover/new-movies-cover.jpg",
