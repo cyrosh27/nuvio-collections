@@ -31,6 +31,7 @@ HERE = Path(__file__).resolve().parent
 SPEC = HERE / "spec.json"
 STATE = HERE / "state.json"
 FONT = HERE / "fonts" / "Montserrat-ExtraBold.ttf"
+SERIF = HERE / "fonts" / "Serif-Logo.ttf"  # hero logo title (copy of an OFL serif)
 API = "https://api.themoviedb.org/3/"
 IMG = "https://image.tmdb.org/t/p/w1280"
 PERIOD_DAYS = 14
@@ -137,8 +138,12 @@ def poster_wall(posters, dest, WW=1920, WH=1080):
     os.replace(tmp, dest)
 
 
+def cover_want(entry):
+    return COVER_STYLE if entry.get("cover") != "fill" else f"{COVER_STYLE}-fill"
+
+
 def cover_ok(entry, st):
-    return entry.get("style") == "poster" or st.get("cover_style") == COVER_STYLE
+    return entry.get("style") == "poster" or st.get("cover_style") == cover_want(entry)
 
 
 def wall_ok(entry, st):
@@ -207,42 +212,73 @@ def draw_title(im, title, cx, cy, max_w, size, align="center"):
 
 
 def draw_logo(title, dest, size=160):
-    """Transparent title logo for the Nuvio hero: the cover's letter-spaced capitals, split
-    over lines so that it fills Nuvio's 220 x 100 logo box as much as possible."""
+    """Transparent title logo for the Nuvio hero, Kaptain's look: the folder title in
+    letter-spaced serif capitals, a thin line with a diamond in the middle, and "COLLECTIONS"
+    in small spaced capitals under it. The title is split over lines when that makes it
+    larger in Nuvio's 220 x 100 logo box."""
     words = title.upper().split()
-    font = ImageFont.truetype(str(FONT), size)
-    spacing = max(2, size // 11)
+    font = ImageFont.truetype(str(SERIF), size)
+    small = ImageFont.truetype(str(SERIF), round(size * 0.26))
+    spacing = round(size * 0.16)
 
-    def width(text):
-        return sum(font.getlength(c) for c in text) + spacing * (len(text) - 1)
+    def width(text, f=font, sp=spacing):
+        return sum(f.getlength(c) for c in text) + sp * (len(text) - 1)
 
-    line_h = round(size * 1.08)
+    line_h = round(size * 1.1)
+    extra = round(size * 1.05)  # ornament line and "COLLECTIONS" under the title
     layouts = [[" ".join(words)]]
     for i in range(1, len(words)):
         layouts.append([" ".join(words[:i]), " ".join(words[i:])])
-    for i in range(1, len(words)):
-        for j in range(i + 1, len(words)):
-            layouts.append([" ".join(words[:i]), " ".join(words[i:j]), " ".join(words[j:])])
+
+    def block(lines):
+        w = max(max(width(t) for t in lines), width("COLLECTIONS", small, round(size * 0.12)))
+        return w, line_h * len(lines) + extra
 
     def shown(lines):  # glyph height on the TV for this layout
-        w, h = max(width(t) for t in lines), line_h * len(lines)
+        w, h = block(lines)
         return size * min(LOGO_BOX[0] / w, LOGO_BOX[1] / h)
 
     lines = max(layouts, key=shown)
-    w, pad = round(max(width(t) for t in lines)), round(size * 0.25)
-    im = Image.new("RGBA", (w + 2 * pad, line_h * len(lines) + 2 * pad), (0, 0, 0, 0))
-    text_layer = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    td = ImageDraw.Draw(text_layer)
+    w, h = (round(v) for v in block(lines))
+    pad = round(size * 0.25)
+    layer = Image.new("RGBA", (w + 2 * pad, h + 2 * pad), (0, 0, 0, 0))
+    d = ImageDraw.Draw(layer)
+    white = (245, 245, 245, 255)
+    top = font.getbbox("H")[1]
     for n, t in enumerate(lines):
-        x = pad  # left-aligned: Nuvio puts the logo at the left edge
+        x = pad + (w - width(t)) / 2
         for c in t:
-            td.text((x, pad + n * line_h), c, font=font, fill=(245, 245, 245, 255))
+            d.text((x, pad + n * line_h - top), c, font=font, fill=white)
             x += font.getlength(c) + spacing
-    shadow = Image.new("RGBA", im.size, (0, 0, 0, 0))
-    shadow.putalpha(text_layer.getchannel("A").point(lambda v: v * 190 // 255))
-    shadow = shadow.filter(ImageFilter.GaussianBlur(size * 0.06))
+    # ornament: line - diamond - line, the lines fading out towards the ends
+    y = pad + line_h * (len(lines) - 1) + font.getbbox("H")[3] - top + round(size * 0.34)
+    cx, r, t = pad + w / 2, size * 0.09, max(2, round(size * 0.022))
+    fade = Image.linear_gradient("L").rotate(90).resize((round(w / 2), 1))  # 0 left -> 255
+    for side in (-1, 1):
+        x0, x1 = (pad, cx - r * 2.6) if side < 0 else (cx + r * 2.6, pad + w)
+        seg = Image.new("RGBA", (max(1, round(x1 - x0)), t), white)
+        a = fade.resize(seg.size)
+        seg.putalpha(a if side < 0 else a.transpose(Image.FLIP_LEFT_RIGHT))
+        layer.alpha_composite(seg, (round(x0), round(y - t / 2)))
+    d.polygon([(cx, y - r), (cx + r, y), (cx, y + r), (cx - r, y)], outline=white, width=t)
+    for side in (-1, 1):  # small chevrons on both sides of the diamond
+        bx = cx + side * r * 1.8
+        d.line([(bx + side * r * 0.4, y - r * 0.6), (bx - side * r * 0.2, y),
+                (bx + side * r * 0.4, y + r * 0.6)], fill=white, width=t)
+    # "COLLECTIONS", spaced out to the width of the block
+    word = "COLLECTIONS"
+    letters = sum(small.getlength(c) for c in word)
+    sp = (w * 0.94 - letters) / (len(word) - 1)
+    x, yy = pad + w * 0.03, y + round(size * 0.28) - small.getbbox("C")[1]
+    for c in word:
+        d.text((x, yy), c, font=small, fill=white)
+        x += small.getlength(c) + sp
+    im = Image.new("RGBA", layer.size, (0, 0, 0, 0))
+    shadow = Image.new("RGBA", layer.size, (0, 0, 0, 0))
+    shadow.putalpha(layer.getchannel("A").point(lambda v: v * 190 // 255))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(size * 0.05))
     im.alpha_composite(shadow, (0, round(size * 0.03)))
-    im.alpha_composite(text_layer)
+    im.alpha_composite(layer)
     im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
     dest.parent.mkdir(parents=True, exist_ok=True)
     im.save(dest, optimize=True)
@@ -309,6 +345,54 @@ def draw(photo_bytes, title, dest):
     os.replace(tmp, dest)  # never leave a half-written cover
 
 
+def draw_fill(photo_bytes, title, dest):
+    """Discover cover, Kaptain's look: a big centred title whose letters show the picture in
+    brighter colours, with a white outline, over the darkened picture."""
+    from PIL import ImageEnhance
+    im = Image.open(io.BytesIO(photo_bytes)).convert("RGB")
+    s = max(W / im.width, H / im.height)
+    im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    left, top = (im.width - W) // 2, (im.height - H) // 2
+    im = im.crop((left, top, left + W, top + H))
+    from PIL import ImageOps
+    # Stretch the levels and lift the dark tones (gamma) so a dark picture still gives
+    # bright letters, then push the colour
+    gamma = [round(255 * (v / 255) ** 0.5) for v in range(256)] * 3
+    fill = ImageOps.autocontrast(im, cutoff=1).point(gamma)
+    fill = ImageEnhance.Color(fill).enhance(1.7)
+    fill = fill.resize((round(W * 1.15), round(H * 1.15)), Image.LANCZOS).crop(
+        (round(W * 0.075), round(H * 0.075), round(W * 0.075) + W, round(H * 0.075) + H))
+    back = Image.blend(im, Image.new("RGB", (W, H), (0, 0, 0)), 0.45)
+
+    text = title.upper()
+    size = 132
+    font = ImageFont.truetype(str(FONT), size)
+    while font.getlength(text) + size * 0.04 * len(text) > W * 0.86 and size > 50:
+        size -= 4
+        font = ImageFont.truetype(str(FONT), size)
+    spacing = round(size * 0.02)
+    tw = sum(font.getlength(c) for c in text) + spacing * (len(text) - 1)
+    bb = font.getbbox("H")
+    x0, y0 = (W - tw) / 2, (H - (bb[3] - bb[1])) / 2 - bb[1]
+    mask = Image.new("L", (W, H), 0)
+    md, x = ImageDraw.Draw(mask), x0
+    stroke = max(3, round(size * 0.035))
+    outline = Image.new("L", (W, H), 0)
+    od = ImageDraw.Draw(outline)
+    for c in text:
+        md.text((x, y0), c, font=font, fill=255)
+        od.text((x, y0), c, font=font, fill=255, stroke_width=stroke, stroke_fill=255)
+        x += font.getlength(c) + spacing
+    shadow = outline.filter(ImageFilter.GaussianBlur(size * 0.12)).point(lambda v: int(v * 0.85))
+    back = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), back, shadow)
+    back = Image.composite(Image.new("RGB", (W, H), (250, 250, 250)), back, outline)
+    back = Image.composite(fill, back, mask)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_suffix(".tmp.jpg")
+    back.save(tmp, quality=90, optimize=True)
+    os.replace(tmp, dest)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true", help="new picture for every folder now")
@@ -363,8 +447,9 @@ def main():
                     draw_poster(entry, media, tmdb_id, back, dest)
                 else:
                     path = textless_backdrop(media, tmdb_id, back)
-                    draw(fetch_bytes(IMG + path), entry["title"], dest)
-                    st["cover_style"] = COVER_STYLE
+                    paint = draw_fill if entry.get("cover") == "fill" else draw
+                    paint(fetch_bytes(IMG + path), entry["title"], dest)
+                    st["cover_style"] = cover_want(entry)
                 changed += 1
                 if "wall" in entry and entry.get("wall_rotate", True):
                     draw_wall(entry, st)
