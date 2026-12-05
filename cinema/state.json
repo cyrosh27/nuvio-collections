@@ -259,5 +259,555 @@
   ],
   "period": 23,
   "pick": "movie:155"
+ },
+ "networks/a-e": {
+  "history": [
+   "tv:39276"
+  ],
+  "period": 23,
+  "pick": "tv:39276",
+  "wall_style": 2
+ },
+ "networks/abc": {
+  "history": [
+   "tv:1416"
+  ],
+  "period": 23,
+  "pick": "tv:1416",
+  "wall_style": 2
+ },
+ "networks/abc-au": {
+  "history": [
+   "tv:77947"
+  ],
+  "period": 23,
+  "pick": "tv:77947",
+  "wall_style": 2
+ },
+ "networks/adult-swim": {
+  "history": []
+ },
+ "networks/amc": {
+  "history": [
+   "tv:1396"
+  ],
+  "period": 23,
+  "pick": "tv:1396",
+  "wall_style": 2
+ },
+ "networks/animal-planet": {
+  "history": [
+   "tv:27560"
+  ],
+  "period": 23,
+  "pick": "tv:27560",
+  "wall_style": 2
+ },
+ "networks/bbc-america": {
+  "history": [
+   "tv:72750"
+  ],
+  "period": 23,
+  "pick": "tv:72750",
+  "wall_style": 2
+ },
+ "networks/bbc-four": {
+  "history": []
+ },
+ "networks/bbc-one": {
+  "history": [
+   "tv:57243"
+  ],
+  "period": 23,
+  "pick": "tv:57243",
+  "wall_style": 2
+ },
+ "networks/bbc-three": {
+  "history": [
+   "tv:41211"
+  ],
+  "period": 23,
+  "pick": "tv:41211",
+  "wall_style": 2
+ },
+ "networks/bbc-two": {
+  "history": [
+   "tv:60574"
+  ],
+  "period": 23,
+  "pick": "tv:60574",
+  "wall_style": 2
+ },
+ "networks/bet": {
+  "history": []
+ },
+ "networks/bravo": {
+  "history": [
+   "tv:22980"
+  ],
+  "period": 23,
+  "pick": "tv:22980",
+  "wall_style": 2
+ },
+ "networks/canal-plus": {
+  "history": [
+   "tv:62476"
+  ],
+  "period": 23,
+  "pick": "tv:62476",
+  "wall_style": 2
+ },
+ "networks/cartoon-network": {
+  "history": [
+   "tv:45140"
+  ],
+  "period": 23,
+  "pick": "tv:45140",
+  "wall_style": 2
+ },
+ "networks/cbc": {
+  "history": [
+   "tv:12786"
+  ],
+  "period": 23,
+  "pick": "tv:12786",
+  "wall_style": 2
+ },
+ "networks/cbs": {
+  "history": [
+   "tv:4057"
+  ],
+  "period": 23,
+  "pick": "tv:4057",
+  "wall_style": 2
+ },
+ "networks/channel-4": {
+  "history": [
+   "tv:42009"
+  ],
+  "period": 23,
+  "pick": "tv:42009",
+  "wall_style": 2
+ },
+ "networks/channel-5": {
+  "history": [
+   "tv:11366"
+  ],
+  "period": 23,
+  "pick": "tv:11366",
+  "wall_style": 2
+ },
+ "networks/cinemax": {
+  "history": [
+   "tv:41727"
+  ],
+  "period": 23,
+  "pick": "tv:41727",
+  "wall_style": 2
+ },
+ "networks/comedy-central": {
+  "history": []
+ },
+ "networks/cooking-channel": {
+  "history": []
+ },
+ "networks/ctv": {
+  "history": [
+   "tv:1948"
+  ],
+  "period": 23,
+  "pick": "tv:1948",
+  "wall_style": 2
+ },
+ "networks/dave": {
+  "history": [
+   "tv:63404"
+  ],
+  "period": 23,
+  "pick": "tv:63404",
+  "wall_style": 2
+ },
+ "networks/discovery": {
+  "history": [
+   "tv:1428"
+  ],
+  "period": 23,
+  "pick": "tv:1428",
+  "wall_style": 2
+ },
+ "networks/disney-channel": {
+  "history": [
+   "tv:1877"
+  ],
+  "period": 23,
+  "pick": "tv:1877",
+  "wall_style": 2
+ },
+ "networks/disney-junior": {
+  "history": [
+   "tv:34891"
+  ],
+  "period": 23,
+  "pick": "tv:34891",
+  "wall_style": 2
+ },
+ "networks/disney-xd": {
+  "history": [
+   "tv:40075"
+  ],
+  "period": 23,
+  "pick": "tv:40075",
+  "wall_style": 2
+ },
+ "networks/e": {
+  "history": [
+   "tv:14814"
+  ],
+  "period": 23,
+  "pick": "tv:14814",
+  "wall_style": 2
+ },
+ "networks/e4": {
+  "history": [
+   "tv:966"
+  ],
+  "period": 23,
+  "pick": "tv:966",
+  "wall_style": 2
+ },
+ "networks/food-network": {
+  "history": [
+   "tv:17404"
+  ],
+  "period": 23,
+  "pick": "tv:17404",
+  "wall_style": 2
+ },
+ "networks/fox": {
+  "history": [
+   "tv:456"
+  ],
+  "period": 23,
+  "pick": "tv:456",
+  "wall_style": 2
+ },
+ "networks/freeform": {
+  "history": []
+ },
+ "networks/fx": {
+  "history": [
+   "tv:1413"
+  ],
+  "period": 23,
+  "pick": "tv:1413",
+  "wall_style": 2
+ },
+ "networks/game-show-network": {
+  "history": [
+   "tv:60572"
+  ],
+  "period": 23,
+  "pick": "tv:60572",
+  "wall_style": 2
+ },
+ "networks/hallmark-channel": {
+  "history": [
+   "tv:61865"
+  ],
+  "period": 23,
+  "pick": "tv:61865",
+  "wall_style": 2
+ },
+ "networks/hallmark-mystery": {
+  "history": []
+ },
+ "networks/hbo": {
+  "history": [
+   "tv:1438"
+  ],
+  "period": 23,
+  "pick": "tv:1438",
+  "wall_style": 2
+ },
+ "networks/hgtv": {
+  "history": [
+   "tv:29173"
+  ],
+  "period": 23,
+  "pick": "tv:29173",
+  "wall_style": 2
+ },
+ "networks/history": {
+  "history": [
+   "tv:32608"
+  ],
+  "period": 23,
+  "pick": "tv:32608",
+  "wall_style": 2
+ },
+ "networks/ifc": {
+  "history": [
+   "tv:33922"
+  ],
+  "period": 23,
+  "pick": "tv:33922",
+  "wall_style": 2
+ },
+ "networks/investigation-discovery": {
+  "history": [
+   "tv:25181"
+  ],
+  "period": 23,
+  "pick": "tv:25181",
+  "wall_style": 2
+ },
+ "networks/itv": {
+  "history": []
+ },
+ "networks/itv2": {
+  "history": [
+   "tv:6000"
+  ],
+  "period": 23,
+  "pick": "tv:6000",
+  "wall_style": 2
+ },
+ "networks/jtbc": {
+  "history": [
+   "tv:116612"
+  ],
+  "period": 23,
+  "pick": "tv:116612",
+  "wall_style": 2
+ },
+ "networks/lifetime": {
+  "history": [
+   "tv:1685"
+  ],
+  "period": 23,
+  "pick": "tv:1685",
+  "wall_style": 2
+ },
+ "networks/magnolia-network": {
+  "history": []
+ },
+ "networks/metv": {
+  "history": []
+ },
+ "networks/motortrend": {
+  "history": []
+ },
+ "networks/mtv": {
+  "history": [
+   "tv:8514"
+  ],
+  "period": 23,
+  "pick": "tv:8514",
+  "wall_style": 2
+ },
+ "networks/nat-geo-wild": {
+  "history": [
+   "tv:7897"
+  ],
+  "period": 23,
+  "pick": "tv:7897",
+  "wall_style": 2
+ },
+ "networks/national-geographic": {
+  "history": [
+   "tv:70128"
+  ],
+  "period": 23,
+  "pick": "tv:70128",
+  "wall_style": 2
+ },
+ "networks/nbc": {
+  "history": [
+   "tv:2316"
+  ],
+  "period": 23,
+  "pick": "tv:2316",
+  "wall_style": 2
+ },
+ "networks/nickelodeon": {
+  "history": [
+   "tv:51817"
+  ],
+  "period": 23,
+  "pick": "tv:51817",
+  "wall_style": 2
+ },
+ "networks/own": {
+  "history": []
+ },
+ "networks/oxygen": {
+  "history": [
+   "tv:10184"
+  ],
+  "period": 23,
+  "pick": "tv:10184",
+  "wall_style": 2
+ },
+ "networks/paramount-network": {
+  "history": []
+ },
+ "networks/pbs": {
+  "history": [
+   "tv:502"
+  ],
+  "period": 23,
+  "pick": "tv:502",
+  "wall_style": 2
+ },
+ "networks/science-channel": {
+  "history": [
+   "tv:286436"
+  ],
+  "period": 23,
+  "pick": "tv:286436",
+  "wall_style": 2
+ },
+ "networks/showtime": {
+  "history": [
+   "tv:34307"
+  ],
+  "period": 23,
+  "pick": "tv:34307",
+  "wall_style": 2
+ },
+ "networks/sky-atlantic": {
+  "history": [
+   "tv:222766"
+  ],
+  "period": 23,
+  "pick": "tv:222766",
+  "wall_style": 2
+ },
+ "networks/sky-max": {
+  "history": [
+   "tv:77236"
+  ],
+  "period": 23,
+  "pick": "tv:77236",
+  "wall_style": 2
+ },
+ "networks/smithsonian-channel": {
+  "history": [
+   "tv:60760"
+  ],
+  "period": 23,
+  "pick": "tv:60760",
+  "wall_style": 2
+ },
+ "networks/starz": {
+  "history": []
+ },
+ "networks/sundance-tv": {
+  "history": []
+ },
+ "networks/syfy": {
+  "history": [
+   "tv:64432"
+  ],
+  "period": 23,
+  "pick": "tv:64432",
+  "wall_style": 2
+ },
+ "networks/tbs": {
+  "history": [
+   "tv:32415"
+  ],
+  "period": 23,
+  "pick": "tv:32415",
+  "wall_style": 2
+ },
+ "networks/the-cw": {
+  "history": [
+   "tv:18165"
+  ],
+  "period": 23,
+  "pick": "tv:18165",
+  "wall_style": 2
+ },
+ "networks/tlc": {
+  "history": []
+ },
+ "networks/tnt": {
+  "history": [
+   "tv:3137"
+  ],
+  "period": 23,
+  "pick": "tv:3137",
+  "wall_style": 2
+ },
+ "networks/tokyo-mx": {
+  "history": [
+   "tv:45790"
+  ],
+  "period": 23,
+  "pick": "tv:45790",
+  "wall_style": 2
+ },
+ "networks/travel-channel": {
+  "history": []
+ },
+ "networks/trutv": {
+  "history": []
+ },
+ "networks/tv-land": {
+  "history": [
+   "tv:32294"
+  ],
+  "period": 23,
+  "pick": "tv:32294",
+  "wall_style": 2
+ },
+ "networks/tv-tokyo": {
+  "history": [
+   "tv:31910"
+  ],
+  "period": 23,
+  "pick": "tv:31910",
+  "wall_style": 2
+ },
+ "networks/tvn": {
+  "history": [
+   "tv:215720"
+  ],
+  "period": 23,
+  "pick": "tv:215720",
+  "wall_style": 2
+ },
+ "networks/usa-network": {
+  "history": [
+   "tv:1695"
+  ],
+  "period": 23,
+  "pick": "tv:1695",
+  "wall_style": 2
+ },
+ "networks/vh1": {
+  "history": [
+   "tv:331"
+  ],
+  "period": 23,
+  "pick": "tv:331",
+  "wall_style": 2
+ },
+ "networks/vice-tv": {
+  "history": [
+   "tv:67584"
+  ],
+  "period": 23,
+  "pick": "tv:67584",
+  "wall_style": 2
+ },
+ "networks/we-tv": {
+  "history": [
+   "tv:61841"
+  ],
+  "period": 23,
+  "pick": "tv:61841",
+  "wall_style": 2
  }
 }
