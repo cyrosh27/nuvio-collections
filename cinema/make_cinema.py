@@ -77,6 +77,9 @@ def candidates(entry):
             out += get(src["path"], page=page).get("results", [])
     else:
         base = {PARAMS[k]: v for k, v in src.get("filters", {}).items() if k in PARAMS and v}
+        animated = "16" in base.get("with_genres", "") or "210024" in base.get("with_keywords", "")
+        if not animated and entry["slug"] != "family":  # cartoons only in animated folders
+            base["without_genres"] = ",".join(filter(None, [base.get("without_genres"), "16"]))
         for min_votes in (500, 50, 0):  # relax when a niche genre has few titles
             out = []
             for page in (1, 2):
