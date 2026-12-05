@@ -214,8 +214,7 @@ def draw_title(im, title, cx, cy, max_w, size, align="center"):
 def draw_logo(title, dest, size=160):
     """Transparent title logo for the Nuvio hero, Kaptain's look: the folder title in
     letter-spaced serif capitals, a thin line with a diamond in the middle, and "COLLECTIONS"
-    in small spaced capitals under it. The title is split over lines when that makes it
-    larger in Nuvio's 220 x 100 logo box."""
+    in small spaced capitals under it. The title always stays on one line."""
     words = title.upper().split()
     font = ImageFont.truetype(str(SERIF), size)
     small = ImageFont.truetype(str(SERIF), round(size * 0.26))
@@ -227,8 +226,6 @@ def draw_logo(title, dest, size=160):
     line_h = round(size * 1.1)
     extra = round(size * 1.05)  # ornament line and "COLLECTIONS" under the title
     layouts = [[" ".join(words)]]
-    for i in range(1, len(words)):
-        layouts.append([" ".join(words[:i]), " ".join(words[i:])])
 
     def block(lines):
         w = max(max(width(t) for t in lines), width("COLLECTIONS", small, round(size * 0.12)))
