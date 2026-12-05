@@ -1,0 +1,340 @@
+[
+ {
+  "collection": "discover",
+  "slug": "new-movies",
+  "title": "New Movies",
+  "path": "cinema/discover/new-movies-cover.jpg",
+  "source": {
+   "kind": "list",
+   "media": "movie",
+   "path": "movie/now_playing"
+  }
+ },
+ {
+  "collection": "discover",
+  "slug": "new-series",
+  "title": "New Series",
+  "path": "cinema/discover/new-series-cover.jpg",
+  "source": {
+   "kind": "list",
+   "media": "tv",
+   "path": "tv/on_the_air"
+  }
+ },
+ {
+  "collection": "discover",
+  "slug": "trending-movies",
+  "title": "Trending Movies",
+  "path": "cinema/discover/trending-movies-cover.jpg",
+  "source": {
+   "kind": "list",
+   "media": "movie",
+   "path": "trending/movie/week"
+  }
+ },
+ {
+  "collection": "discover",
+  "slug": "trending-tv",
+  "title": "Trending TV",
+  "path": "cinema/discover/trending-tv-cover.jpg",
+  "source": {
+   "kind": "list",
+   "media": "tv",
+   "path": "trending/tv/week"
+  }
+ },
+ {
+  "collection": "genres",
+  "slug": "action",
+  "title": "Action",
+  "path": "cinema/genres/action-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "28",
+    "withOriginalLanguage": "en"
+   }
+  }
+ },
+ {
+  "collection": "genres",
+  "slug": "adventure",
+  "title": "Adventure",
+  "path": "cinema/genres/adventure-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "12",
+    "withOriginalLanguage": "en"
+   }
+  }
+ },
+ {
+  "collection": "genres",
+  "slug": "animation",
+  "title": "Animation",
+  "path": "cinema/genres/animation-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "16",
+    "withOriginalLanguage": "en"
+   }
+  }
+ },
+ {
+  "collection": "genres",
+  "slug": "anime",
+  "title": "Anime",
+  "path": "cinema/genres/anime-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withKeywords": "210024",
+    "withOriginalLanguage": "ja"
+   }
+  }
+ },
+ {
+  "collection": "genres",
+  "slug": "comedy",
+  "title": "Comedy",
+  "path": "cinema/genres/comedy-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "35",
+    "withOriginalLanguage": "en"
+   }
+  }
+ },
+ {
+  "collection": "genres",
+  "slug": "crime",
+  "title": "Crime",
+  "path": "cinema/genres/crime-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "80",
+    "withOriginalLanguage": "en"
+   }
+  }
+ },
+ {
+  "collection": "genres",
+  "slug": "documentary",
+  "title": "Documentary",
+  "path": "cinema/genres/documentary-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "99",
+    "withOriginalLanguage": "en"
+   }
+  }
+ },
+ {
+  "collection": "genres",
+  "slug": "drama",
+  "title": "Drama",
+  "path": "cinema/genres/drama-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "18",
+    "withOriginalLanguage": "en"
+   }
+  }
+ },
+ {
+  "collection": "genres",
+  "slug": "family",
+  "title": "Family",
+  "path": "cinema/genres/family-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "10751",
+    "withOriginalLanguage": "en"
+   }
+  }
+ },
+ {
+  "collection": "genres",
+  "slug": "fantasy",
+  "title": "Fantasy",
+  "path": "cinema/genres/fantasy-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "14",
+    "withOriginalLanguage": "en"
+   }
+  }
+ },
+ {
+  "collection": "genres",
+  "slug": "history",
+  "title": "History",
+  "path": "cinema/genres/history-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "36",
+    "withOriginalLanguage": "en"
+   }
+  }
+ },
+ {
+  "collection": "genres",
+  "slug": "horror",
+  "title": "Horror",
+  "path": "cinema/genres/horror-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "27",
+    "withOriginalLanguage": "en"
+   }
+  }
+ },
+ {
+  "collection": "genres",
+  "slug": "mystery",
+  "title": "Mystery",
+  "path": "cinema/genres/mystery-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "9648",
+    "withOriginalLanguage": "en"
+   }
+  }
+ },
+ {
+  "collection": "genres",
+  "slug": "reality-tv",
+  "title": "Reality TV",
+  "path": "cinema/genres/reality-tv-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "filters": {
+    "withGenres": "10764",
+    "withOriginalLanguage": "en"
+   }
+  }
+ },
+ {
+  "collection": "genres",
+  "slug": "romance",
+  "title": "Romance",
+  "path": "cinema/genres/romance-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "10749",
+    "withOriginalLanguage": "en"
+   }
+  }
+ },
+ {
+  "collection": "genres",
+  "slug": "romantic-comedy",
+  "title": "Romantic Comedy",
+  "path": "cinema/genres/romantic-comedy-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "10749,35",
+    "withOriginalLanguage": "en"
+   }
+  }
+ },
+ {
+  "collection": "genres",
+  "slug": "science-fiction",
+  "title": "Science Fiction",
+  "path": "cinema/genres/science-fiction-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "878",
+    "withOriginalLanguage": "en"
+   }
+  }
+ },
+ {
+  "collection": "genres",
+  "slug": "stand-up-comedy",
+  "title": "Stand-Up Comedy",
+  "path": "cinema/genres/stand-up-comedy-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withKeywords": "9716",
+    "withOriginalLanguage": "en"
+   }
+  }
+ },
+ {
+  "collection": "genres",
+  "slug": "thriller",
+  "title": "Thriller",
+  "path": "cinema/genres/thriller-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "53",
+    "withOriginalLanguage": "en"
+   }
+  }
+ },
+ {
+  "collection": "genres",
+  "slug": "war",
+  "title": "War",
+  "path": "cinema/genres/war-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "10752",
+    "withOriginalLanguage": "en"
+   }
+  }
+ },
+ {
+  "collection": "genres",
+  "slug": "western",
+  "title": "Western",
+  "path": "cinema/genres/western-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "37",
+    "withOriginalLanguage": "en"
+   }
+  }
+ }
+]

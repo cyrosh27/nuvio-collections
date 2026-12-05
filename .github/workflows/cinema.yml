@@ -1,0 +1,45 @@
+name: Cinema covers
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"   # every Monday; make_cinema.py changes pictures every 14 days
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "New picture for every folder now"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: cinema
+  cancel-in-progress: false
+
+jobs:
+  covers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install "pillow>=11"
+      - name: Draw covers
+        env:
+          TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
+        run: python cinema/make_cinema.py ${{ inputs.force && '--force' || '' }}
+      - name: Commit and publish
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cinema
+          if git diff --cached --quiet; then echo "no change"; exit 0; fi
+          git commit -m "Rotate cinema covers"
+          git push
+          gh api -X POST "repos/${{ github.repository }}/pages/builds" || true

@@ -1,0 +1,193 @@
+"""Draw the "Cinema"-look folder covers: a TMDB backdrop, darkened, with the folder title.
+
+Reads cinema/spec.json (written by build_collections.py in the streaming-setup project) and
+writes cinema/<collection>/<slug>-cover.jpg. Each folder keeps its picture for one period
+(14 days); in a new period it takes the most popular title it did not use recently.
+The pick is kept in cinema/state.json, so runs inside one period change nothing.
+
+Needs: Pillow, env TMDB_API_KEY (TMDB v3 API key).
+Usage: python cinema/make_cinema.py [--force] [--only SLUG]
+Exit 1 when a folder has no cover at all after the run.
+"""
+import argparse
+import datetime
+import io
+import json
+import os
+import sys
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFilter, ImageFont
+
+HERE = Path(__file__).resolve().parent
+SPEC = HERE / "spec.json"
+STATE = HERE / "state.json"
+FONT = HERE / "fonts" / "Montserrat-ExtraBold.ttf"
+API = "https://api.themoviedb.org/3/"
+IMG = "https://image.tmdb.org/t/p/w1280"
+PERIOD_DAYS = 14
+EPOCH = datetime.date(2026, 1, 5)  # a Monday
+HISTORY = 12                       # titles a folder must not reuse
+W, H = 960, 540
+
+# Nuvio filter names -> TMDB /discover parameters (the ones that matter for a picture)
+PARAMS = {"withGenres": "with_genres", "withoutGenres": "without_genres",
+          "withKeywords": "with_keywords", "withoutKeywords": "without_keywords",
+          "withOriginalLanguage": "with_original_language",
+          "withOriginCountry": "with_origin_country", "withCompanies": "with_companies",
+          "withNetworks": "with_networks"}
+
+
+def get(path, **params):
+    params["api_key"] = os.environ["TMDB_API_KEY"]
+    url = API + path + "?" + urllib.parse.urlencode(params)
+    for attempt in range(3):
+        try:
+            with urllib.request.urlopen(url, timeout=30) as r:
+                return json.load(r)
+        except Exception:
+            if attempt == 2:
+                raise
+            time.sleep(2 * (attempt + 1))
+
+
+def fetch_bytes(url):
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=60) as r:
+                return r.read()
+        except Exception:
+            if attempt == 2:
+                raise
+            time.sleep(2 * (attempt + 1))
+
+
+def candidates(entry):
+    """Popular titles for the folder, best first, as (media, id, backdrop_path)."""
+    src = entry["source"]
+    media = src["media"]
+    out = []
+    if src["kind"] == "list":
+        for page in (1, 2):
+            out += get(src["path"], page=page).get("results", [])
+    else:
+        base = {PARAMS[k]: v for k, v in src.get("filters", {}).items() if k in PARAMS and v}
+        for min_votes in (500, 50, 0):  # relax when a niche genre has few titles
+            out = []
+            for page in (1, 2):
+                out += get(f"discover/{media}", sort_by="popularity.desc", page=page,
+                           **{"vote_count.gte": min_votes}, **base).get("results", [])
+            if len([r for r in out if r.get("backdrop_path")]) >= 5:
+                break
+    return [(r.get("media_type", media), r["id"], r["backdrop_path"])
+            for r in out if r.get("backdrop_path")]
+
+
+def textless_backdrop(media, tmdb_id, fallback):
+    try:
+        data = get(f"{media}/{tmdb_id}/images", include_image_language="null")
+        backs = sorted(data.get("backdrops", []), key=lambda b: -b.get("vote_average", 0))
+        if backs:
+            return backs[0]["file_path"]
+    except Exception:
+        pass
+    return fallback
+
+
+def draw(photo_bytes, title, dest):
+    im = Image.open(io.BytesIO(photo_bytes)).convert("RGB")
+    s = max(W / im.width, H / im.height)
+    im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    left, top = (im.width - W) // 2, (im.height - H) // 2
+    im = im.crop((left, top, left + W, top + H))
+    black = Image.new("RGB", (W, H), (0, 0, 0))
+    im = Image.blend(im, black, 0.38)
+    vignette = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(vignette).ellipse([-W * 0.25, -H * 0.35, W * 1.25, H * 1.35], fill=255)
+    vignette = vignette.filter(ImageFilter.GaussianBlur(120))
+    im = Image.composite(im, Image.blend(im, black, 0.65), vignette)
+
+    text = title.upper()
+    size, spacing = 64, 6
+    font = ImageFont.truetype(str(FONT), size)
+
+    def width(f, sp):
+        return sum(f.getlength(c) for c in text) + sp * (len(text) - 1)
+
+    while width(font, spacing) > W * 0.84 and size > 30:
+        size -= 2
+        spacing = max(2, size // 11)
+        font = ImageFont.truetype(str(FONT), size)
+    x0, y = (W - width(font, spacing)) / 2, (H - font.getmetrics()[0]) / 2
+
+    shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
+    sd, x = ImageDraw.Draw(shadow), x0
+    for c in text:
+        sd.text((x, y + 3), c, font=font, fill=(0, 0, 0, 200))
+        x += font.getlength(c) + spacing
+    shadow = shadow.filter(ImageFilter.GaussianBlur(6))
+    im.paste(shadow, (0, 0), shadow)
+    d, x = ImageDraw.Draw(im), x0
+    for c in text:
+        d.text((x, y), c, font=font, fill=(245, 245, 245))
+        x += font.getlength(c) + spacing
+    d.line([(W / 2 - 14, y - 16), (W / 2 + 14, y - 16)], fill=(230, 230, 230), width=2)
+
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_suffix(".tmp.jpg")
+    im.save(tmp, quality=88, optimize=True)
+    os.replace(tmp, dest)  # never leave a half-written cover
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--force", action="store_true", help="new picture for every folder now")
+    ap.add_argument("--only", help="one folder slug")
+    args = ap.parse_args()
+
+    spec = json.loads(SPEC.read_text(encoding="utf-8"))
+    state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
+    period = (datetime.date.today() - EPOCH).days // PERIOD_DAYS
+    changed, missing = 0, []
+
+    for entry in spec:
+        if args.only and entry["slug"] != args.only:
+            continue
+        key = f"{entry['collection']}/{entry['slug']}"
+        dest = HERE.parent / entry["path"]
+        st = state.setdefault(key, {"history": []})
+        due = args.force or st.get("period") != period or not dest.exists()
+        if not due:
+            continue
+        try:
+            pool = candidates(entry)
+            used = set(st["history"])
+            fresh = [c for c in pool if f"{c[0]}:{c[1]}" not in used]
+            if not fresh and dest.exists() and not args.force:
+                st["period"] = period  # nothing new to show: keep the current cover
+                continue
+            media, tmdb_id, back = (fresh or pool)[0]
+            if not dest.exists() or st.get("pick") != f"{media}:{tmdb_id}":
+                path = textless_backdrop(media, tmdb_id, back)
+                draw(fetch_bytes(IMG + path), entry["title"], dest)
+                changed += 1
+            st.update(period=period, pick=f"{media}:{tmdb_id}")
+            st["history"] = ([st["pick"]] + [h for h in st["history"] if h != st["pick"]])[:HISTORY]
+        except Exception as e:  # one folder failing must not stop the others
+            print(f"{key}: {e}", file=sys.stderr)
+        if not dest.exists():
+            missing.append(key)
+
+    STATE.write_text(json.dumps(state, indent=1, sort_keys=True), encoding="utf-8")
+    print(f"period {period}: {changed} covers drawn, {len(missing)} missing")
+    if missing:
+        print("missing: " + ", ".join(missing), file=sys.stderr)
+        sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()
