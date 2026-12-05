@@ -155,21 +155,31 @@ def main():
     period = (datetime.date.today() - EPOCH).days // PERIOD_DAYS
     changed, missing = 0, []
 
+    def is_due(entry):
+        st = state.get(f"{entry['collection']}/{entry['slug']}", {})
+        return (args.force or st.get("period") != period
+                or not (HERE.parent / entry["path"]).exists())
+
+    # a picture is used by one folder only: keep the picks of folders that stay as they are
+    taken = {state[f"{e['collection']}/{e['slug']}"].get("pick") for e in spec
+             if not is_due(e) and f"{e['collection']}/{e['slug']}" in state}
+
     for entry in spec:
         if args.only and entry["slug"] != args.only:
             continue
         key = f"{entry['collection']}/{entry['slug']}"
         dest = HERE.parent / entry["path"]
         st = state.setdefault(key, {"history": []})
-        due = args.force or st.get("period") != period or not dest.exists()
-        if not due:
+        if not is_due(entry):
             continue
         try:
             pool = candidates(entry)
             used = set(st["history"])
+            pool = [c for c in pool if f"{c[0]}:{c[1]}" not in taken] or pool
             fresh = [c for c in pool if f"{c[0]}:{c[1]}" not in used]
             if not fresh and dest.exists() and not args.force:
                 st["period"] = period  # nothing new to show: keep the current cover
+                taken.add(st.get("pick"))
                 continue
             media, tmdb_id, back = (fresh or pool)[0]
             if not dest.exists() or st.get("pick") != f"{media}:{tmdb_id}":
@@ -177,6 +187,7 @@ def main():
                 draw(fetch_bytes(IMG + path), entry["title"], dest)
                 changed += 1
             st.update(period=period, pick=f"{media}:{tmdb_id}")
+            taken.add(st["pick"])
             st["history"] = ([st["pick"]] + [h for h in st["history"] if h != st["pick"]])[:HISTORY]
         except Exception as e:  # one folder failing must not stop the others
             print(f"{key}: {e}", file=sys.stderr)
