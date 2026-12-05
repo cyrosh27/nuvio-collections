@@ -9,6 +9,7 @@
    "media": "movie",
    "path": "trending/movie/day"
   },
+  "title_logo": "cinema/discover/for-you-logo.png",
   "wall": "cinema/discover/for-you-backdrop.jpg"
  },
  {
@@ -21,6 +22,7 @@
    "media": "movie",
    "path": "movie/now_playing"
   },
+  "title_logo": "cinema/discover/new-movies-logo.png",
   "wall": "cinema/discover/new-movies-backdrop.jpg"
  },
  {
@@ -33,6 +35,7 @@
    "media": "tv",
    "path": "tv/on_the_air"
   },
+  "title_logo": "cinema/discover/new-series-logo.png",
   "wall": "cinema/discover/new-series-backdrop.jpg"
  },
  {
@@ -45,6 +48,7 @@
    "media": "movie",
    "path": "trending/movie/week"
   },
+  "title_logo": "cinema/discover/trending-movies-logo.png",
   "wall": "cinema/discover/trending-movies-backdrop.jpg"
  },
  {
@@ -57,6 +61,7 @@
    "media": "tv",
    "path": "trending/tv/week"
   },
+  "title_logo": "cinema/discover/trending-tv-logo.png",
   "wall": "cinema/discover/trending-tv-backdrop.jpg"
  },
  {
@@ -73,6 +78,7 @@
     "withoutGenres": "99"
    }
   },
+  "title_logo": "cinema/discover/top-movies-logo.png",
   "wall": "cinema/discover/top-movies-backdrop.jpg"
  },
  {
@@ -89,6 +95,7 @@
     "withoutKeywords": "210024"
    }
   },
+  "title_logo": "cinema/discover/top-series-logo.png",
   "wall": "cinema/discover/top-series-backdrop.jpg"
  },
  {
@@ -103,7 +110,8 @@
     "withGenres": "28",
     "withOriginalLanguage": "en"
    }
-  }
+  },
+  "title_logo": "cinema/genres/action-logo.png"
  },
  {
   "collection": "genres",
@@ -117,7 +125,8 @@
     "withGenres": "12",
     "withOriginalLanguage": "en"
    }
-  }
+  },
+  "title_logo": "cinema/genres/adventure-logo.png"
  },
  {
   "collection": "genres",
@@ -131,7 +140,8 @@
     "withGenres": "35",
     "withOriginalLanguage": "en"
    }
-  }
+  },
+  "title_logo": "cinema/genres/comedy-logo.png"
  },
  {
   "collection": "genres",
@@ -145,7 +155,8 @@
     "withGenres": "18",
     "withOriginalLanguage": "en"
    }
-  }
+  },
+  "title_logo": "cinema/genres/drama-logo.png"
  },
  {
   "collection": "genres",
@@ -159,7 +170,8 @@
     "withGenres": "27",
     "withOriginalLanguage": "en"
    }
-  }
+  },
+  "title_logo": "cinema/genres/horror-logo.png"
  },
  {
   "collection": "genres",
@@ -173,7 +185,8 @@
     "withGenres": "9648",
     "withOriginalLanguage": "en"
    }
-  }
+  },
+  "title_logo": "cinema/genres/mystery-logo.png"
  },
  {
   "collection": "genres",
@@ -187,7 +200,8 @@
     "withGenres": "878",
     "withOriginalLanguage": "en"
    }
-  }
+  },
+  "title_logo": "cinema/genres/science-fiction-logo.png"
  },
  {
   "collection": "genres",
@@ -201,7 +215,8 @@
     "withGenres": "53",
     "withOriginalLanguage": "en"
    }
-  }
+  },
+  "title_logo": "cinema/genres/thriller-logo.png"
  },
  {
   "collection": "all-genres",
@@ -215,7 +230,8 @@
     "withGenres": "16",
     "withOriginalLanguage": "en"
    }
-  }
+  },
+  "title_logo": "cinema/all-genres/animation-logo.png"
  },
  {
   "collection": "all-genres",
@@ -229,7 +245,8 @@
     "withKeywords": "210024",
     "withOriginalLanguage": "ja"
    }
-  }
+  },
+  "title_logo": "cinema/all-genres/anime-logo.png"
  },
  {
   "collection": "all-genres",
@@ -243,7 +260,8 @@
     "withGenres": "80",
     "withOriginalLanguage": "en"
    }
-  }
+  },
+  "title_logo": "cinema/all-genres/crime-logo.png"
  },
  {
   "collection": "all-genres",
@@ -257,7 +275,8 @@
     "withGenres": "99",
     "withOriginalLanguage": "en"
    }
-  }
+  },
+  "title_logo": "cinema/all-genres/documentary-logo.png"
  },
  {
   "collection": "all-genres",
@@ -271,7 +290,8 @@
     "withGenres": "10751",
     "withOriginalLanguage": "en"
    }
-  }
+  },
+  "title_logo": "cinema/all-genres/family-logo.png"
  },
  {
   "collection": "all-genres",
@@ -285,7 +305,8 @@
     "withGenres": "14",
     "withOriginalLanguage": "en"
    }
-  }
+  },
+  "title_logo": "cinema/all-genres/fantasy-logo.png"
  },
  {
   "collection": "all-genres",
@@ -299,7 +320,8 @@
     "withGenres": "36",
     "withOriginalLanguage": "en"
    }
-  }
+  },
+  "title_logo": "cinema/all-genres/history-logo.png"
  },
  {
   "collection": "all-genres",
@@ -313,7 +335,8 @@
     "withGenres": "10764",
     "withOriginalLanguage": "en"
    }
-  }
+  },
+  "title_logo": "cinema/all-genres/reality-tv-logo.png"
  },
  {
   "collection": "all-genres",
@@ -327,7 +350,8 @@
     "withGenres": "10749",
     "withOriginalLanguage": "en"
    }
-  }
+  },
+  "title_logo": "cinema/all-genres/romance-logo.png"
  },
  {
   "collection": "all-genres",
@@ -341,7 +365,8 @@
     "withGenres": "10749,35",
     "withOriginalLanguage": "en"
    }
-  }
+  },
+  "title_logo": "cinema/all-genres/romantic-comedy-logo.png"
  },
  {
   "collection": "all-genres",
@@ -355,7 +380,8 @@
     "withKeywords": "9716",
     "withOriginalLanguage": "en"
    }
-  }
+  },
+  "title_logo": "cinema/all-genres/stand-up-comedy-logo.png"
  },
  {
   "collection": "all-genres",
@@ -369,7 +395,8 @@
     "withGenres": "10752",
     "withOriginalLanguage": "en"
    }
-  }
+  },
+  "title_logo": "cinema/all-genres/war-logo.png"
  },
  {
   "collection": "all-genres",
@@ -383,7 +410,8 @@
     "withGenres": "37",
     "withOriginalLanguage": "en"
    }
-  }
+  },
+  "title_logo": "cinema/all-genres/western-logo.png"
  },
  {
   "collection": "networks",
