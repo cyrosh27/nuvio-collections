@@ -7,9 +7,10 @@ poster wall of the folder's titles (the large image), redrawn with the cover unl
 poster with the folder logo (Networks). Each folder keeps its picture for one period
 (14 days); in a new period it takes the most popular title it did not use recently.
 The pick is kept in cinema/state.json, so runs inside one period change nothing.
+Entries with "title_logo" also get a transparent title logo for the Nuvio hero (drawn once).
 
 Needs: Pillow, env TMDB_API_KEY (TMDB v3 API key).
-Usage: python cinema/make_cinema.py [--force] [--only SLUG]
+Usage: python cinema/make_cinema.py [--force] [--only SLUG] [--logos]  (--logos: no TMDB key needed)
 Exit 1 when a folder has no cover at all after the run.
 """
 import argparse
@@ -36,7 +37,8 @@ PERIOD_DAYS = 14
 EPOCH = datetime.date(2026, 1, 5)  # a Monday
 HISTORY = 12                       # titles a folder must not reuse
 W, H = 960, 540
-WALL_STYLE = 2                     # bump to redraw every wall once
+WALL_STYLE = 3                     # bump to redraw every wall once
+LOGO_BOX = (220, 100)              # Nuvio Modern hero: logo fits in 220 x 100 dp
 
 # Nuvio filter names -> TMDB /discover parameters (the ones that matter for a picture)
 PARAMS = {"withGenres": "with_genres", "withoutGenres": "without_genres",
@@ -102,7 +104,7 @@ def candidates(entry):
             for r in results(entry) if r.get("backdrop_path")]
 
 
-def poster_wall(posters, title, dest, WW=1920, WH=1080):
+def poster_wall(posters, dest, WW=1920, WH=1080):
     """Slanted, staggered wall of posters fading into black on the left (same look as the
     streaming backdrops)."""
     pw, ph, gap, cols, rows = 210, 315, 18, 11, 7
@@ -128,23 +130,10 @@ def poster_wall(posters, title, dest, WW=1920, WH=1080):
     fade = Image.linear_gradient("L").rotate(-90).resize((WW, WH))  # 255 left -> 0 right
     fade = fade.point(lambda v: int(255 * max(0.0, (v / 255 - 0.3) / 0.7) ** 0.8))
     img = Image.composite(Image.new("RGB", (WW, WH), (8, 8, 10)), img, fade)
-    if title:
-        img = add_hero_title(img, title, WW, WH)
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(".tmp.jpg")
     img.save(tmp, quality=86, optimize=True)
     os.replace(tmp, dest)
-
-
-def add_hero_title(img, title, WW, WH):
-    cx, cy = WW * 0.70, WH * 0.40
-    halo = Image.new("L", (WW, WH), 0)  # soft dark area so the title reads over busy posters
-    ImageDraw.Draw(halo).ellipse([cx - WW * 0.34, cy - WH * 0.20, cx + WW * 0.34, cy + WH * 0.20],
-                                 fill=170)
-    img = Image.composite(Image.new("RGB", (WW, WH), (0, 0, 0)), img,
-                          halo.filter(ImageFilter.GaussianBlur(90)))
-    draw_title(img, title, cx, cy, WW * 0.50, 128)  # where Nuvio shows the hero
-    return img
 
 
 def wall_ok(entry, st):
@@ -157,8 +146,7 @@ def draw_wall(entry, st):
     posters = list(dict.fromkeys(r["poster_path"] for r in found if r.get("poster_path")))
     if len(posters) < 4:
         raise RuntimeError(f"only {len(posters)} posters for the wall")
-    title = None if entry.get("style") == "poster" else entry["title"]  # Nuvio shows the logo
-    poster_wall(posters[:40], title, HERE.parent / entry["wall"])
+    poster_wall(posters[:40], HERE.parent / entry["wall"])  # no title: Nuvio shows the logo
     st["wall_style"] = WALL_STYLE
 
 
@@ -204,6 +192,48 @@ def draw_title(im, title, cx, cy, max_w, size):
         x += font.getlength(c) + spacing
     d.line([(cx - 14 * k, y - 16 * k), (cx + 14 * k, y - 16 * k)], fill=(230, 230, 230),
            width=max(2, round(2 * k)))
+
+
+def draw_logo(title, dest, size=160):
+    """Transparent title logo for the Nuvio hero: the cover's letter-spaced capitals, split
+    over lines so that it fills Nuvio's 220 x 100 logo box as much as possible."""
+    words = title.upper().split()
+    font = ImageFont.truetype(str(FONT), size)
+    spacing = max(2, size // 11)
+
+    def width(text):
+        return sum(font.getlength(c) for c in text) + spacing * (len(text) - 1)
+
+    line_h = round(size * 1.08)
+    layouts = [[" ".join(words)]]
+    for i in range(1, len(words)):
+        layouts.append([" ".join(words[:i]), " ".join(words[i:])])
+    for i in range(1, len(words)):
+        for j in range(i + 1, len(words)):
+            layouts.append([" ".join(words[:i]), " ".join(words[i:j]), " ".join(words[j:])])
+
+    def shown(lines):  # glyph height on the TV for this layout
+        w, h = max(width(t) for t in lines), line_h * len(lines)
+        return size * min(LOGO_BOX[0] / w, LOGO_BOX[1] / h)
+
+    lines = max(layouts, key=shown)
+    w, pad = round(max(width(t) for t in lines)), round(size * 0.25)
+    im = Image.new("RGBA", (w + 2 * pad, line_h * len(lines) + 2 * pad), (0, 0, 0, 0))
+    text_layer = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    td = ImageDraw.Draw(text_layer)
+    for n, t in enumerate(lines):
+        x = pad  # left-aligned: Nuvio puts the logo at the left edge
+        for c in t:
+            td.text((x, pad + n * line_h), c, font=font, fill=(245, 245, 245, 255))
+            x += font.getlength(c) + spacing
+    shadow = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    shadow.putalpha(text_layer.getchannel("A").point(lambda v: v * 190 // 255))
+    shadow = shadow.filter(ImageFilter.GaussianBlur(size * 0.06))
+    im.alpha_composite(shadow, (0, round(size * 0.03)))
+    im.alpha_composite(text_layer)
+    im = im.crop(im.getchannel("A").point(lambda v: 255 if v > 8 else 0).getbbox())
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    im.save(dest, optimize=True)
 
 
 def textless_poster(media, tmdb_id):
@@ -271,9 +301,15 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--force", action="store_true", help="new picture for every folder now")
     ap.add_argument("--only", help="one folder slug")
+    ap.add_argument("--logos", action="store_true", help="only draw missing title logos")
     args = ap.parse_args()
 
     spec = json.loads(SPEC.read_text(encoding="utf-8"))
+    for entry in spec:  # title logos depend only on the title: draw the missing ones
+        if entry.get("title_logo") and not (HERE.parent / entry["title_logo"]).exists():
+            draw_logo(entry["title"], HERE.parent / entry["title_logo"])
+    if args.logos:
+        return
     state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}
     period = (datetime.date.today() - EPOCH).days // PERIOD_DAYS
     changed, missing = 0, []
