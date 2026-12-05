@@ -10,6 +10,7 @@
    "path": "trending/movie/day"
   },
   "title_logo": "cinema/discover/for-you-logo.png",
+  "cover": "fill",
   "wall": "cinema/discover/for-you-backdrop.jpg"
  },
  {
@@ -23,6 +24,7 @@
    "path": "movie/now_playing"
   },
   "title_logo": "cinema/discover/new-movies-logo.png",
+  "cover": "fill",
   "wall": "cinema/discover/new-movies-backdrop.jpg"
  },
  {
@@ -36,6 +38,7 @@
    "path": "tv/on_the_air"
   },
   "title_logo": "cinema/discover/new-series-logo.png",
+  "cover": "fill",
   "wall": "cinema/discover/new-series-backdrop.jpg"
  },
  {
@@ -49,6 +52,7 @@
    "path": "trending/movie/week"
   },
   "title_logo": "cinema/discover/trending-movies-logo.png",
+  "cover": "fill",
   "wall": "cinema/discover/trending-movies-backdrop.jpg"
  },
  {
@@ -62,6 +66,7 @@
    "path": "trending/tv/week"
   },
   "title_logo": "cinema/discover/trending-tv-logo.png",
+  "cover": "fill",
   "wall": "cinema/discover/trending-tv-backdrop.jpg"
  },
  {
@@ -79,6 +84,7 @@
    }
   },
   "title_logo": "cinema/discover/top-movies-logo.png",
+  "cover": "fill",
   "wall": "cinema/discover/top-movies-backdrop.jpg"
  },
  {
@@ -96,6 +102,7 @@
    }
   },
   "title_logo": "cinema/discover/top-series-logo.png",
+  "cover": "fill",
   "wall": "cinema/discover/top-series-backdrop.jpg"
  },
  {
@@ -325,6 +332,23 @@
  },
  {
   "collection": "all-genres",
+  "slug": "musical",
+  "title": "Musical",
+  "path": "cinema/all-genres/musical-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "10402",
+    "withoutGenres": "16,99",
+    "voteCountGte": 75,
+    "withOriginalLanguage": "en"
+   }
+  },
+  "title_logo": "cinema/all-genres/musical-logo.png"
+ },
+ {
+  "collection": "all-genres",
   "slug": "reality-tv",
   "title": "Reality TV",
   "path": "cinema/all-genres/reality-tv-cover.jpg",
@@ -382,6 +406,23 @@
    }
   },
   "title_logo": "cinema/all-genres/stand-up-comedy-logo.png"
+ },
+ {
+  "collection": "all-genres",
+  "slug": "superhero",
+  "title": "Superhero",
+  "path": "cinema/all-genres/superhero-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withKeywords": "9715",
+    "withoutGenres": "16,99",
+    "voteCountGte": 75,
+    "withOriginalLanguage": "en"
+   }
+  },
+  "title_logo": "cinema/all-genres/superhero-logo.png"
  },
  {
   "collection": "all-genres",
