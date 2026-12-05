@@ -1,132 +1,162 @@
 {
  "all-genres/animation": {
+  "cover_style": 2,
   "history": [
+   "movie:980431",
    "movie:1084242",
    "movie:1204680",
    "movie:1084244"
   ],
   "period": 23,
-  "pick": "movie:1084242"
+  "pick": "movie:980431"
  },
  "all-genres/anime": {
+  "cover_style": 2,
   "history": [
+   "movie:1311031",
    "movie:1218925",
    "movie:372058",
    "movie:129"
   ],
   "period": 23,
-  "pick": "movie:1218925"
+  "pick": "movie:1311031"
  },
  "all-genres/crime": {
+  "cover_style": 2,
   "history": [
+   "movie:238",
    "movie:278",
    "movie:27205",
    "movie:155"
   ],
   "period": 23,
-  "pick": "movie:278"
+  "pick": "movie:238"
  },
  "all-genres/documentary": {
+  "cover_style": 2,
   "history": [
+   "movie:691179",
    "movie:656690",
    "movie:1022256",
    "movie:899082"
   ],
   "period": 23,
-  "pick": "movie:656690"
+  "pick": "movie:691179"
  },
  "all-genres/family": {
+  "cover_style": 2,
   "history": [
+   "movie:1084242",
    "movie:1084244",
    "movie:772",
    "movie:771"
   ],
   "period": 23,
-  "pick": "movie:1084244"
+  "pick": "movie:1084242"
  },
  "all-genres/fantasy": {
+  "cover_style": 2,
   "history": [
+   "movie:671",
    "movie:1368337",
    "movie:497",
    "movie:1153576"
   ],
   "period": 23,
-  "pick": "movie:1368337"
+  "pick": "movie:671"
  },
  "all-genres/history": {
+  "cover_style": 2,
   "history": [
+   "movie:205596",
    "movie:857",
    "movie:424",
    "movie:872585"
   ],
   "period": 23,
-  "pick": "movie:857"
+  "pick": "movie:205596"
  },
  "all-genres/reality-tv": {
+  "cover_style": 2,
   "history": [
+   "tv:67557",
    "tv:154521",
    "tv:14814",
    "tv:45"
   ],
   "period": 23,
-  "pick": "tv:154521"
+  "pick": "tv:67557"
  },
  "all-genres/romance": {
+  "cover_style": 2,
   "history": [
+   "movie:508",
    "movie:313369",
    "movie:13",
    "movie:597"
   ],
   "period": 23,
-  "pick": "movie:313369"
+  "pick": "movie:508"
  },
  "all-genres/romantic-comedy": {
+  "cover_style": 2,
   "history": [
+   "movie:950028",
    "movie:508",
    "movie:313369",
    "movie:13"
   ],
   "period": 23,
-  "pick": "movie:508"
+  "pick": "movie:950028"
  },
  "all-genres/stand-up-comedy": {
+  "cover_style": 2,
   "history": [
+   "movie:1065890",
    "movie:823754",
    "movie:1417677",
    "movie:17159"
   ],
   "period": 23,
-  "pick": "movie:823754"
+  "pick": "movie:1065890"
  },
  "all-genres/war": {
+  "cover_style": 2,
   "history": [
+   "movie:857",
    "movie:424",
    "movie:228150",
    "movie:872585"
   ],
   "period": 23,
-  "pick": "movie:424"
+  "pick": "movie:857"
  },
  "all-genres/western": {
+  "cover_style": 2,
   "history": [
+   "movie:273248",
    "movie:281957",
    "movie:6977",
    "movie:68718"
   ],
   "period": 23,
-  "pick": "movie:281957"
+  "pick": "movie:273248"
  },
  "discover/for-you": {
+  "cover_style": 2,
   "history": [
+   "movie:1400940",
    "movie:1379537",
    "movie:1003596"
   ],
   "period": 23,
-  "pick": "movie:1379537",
+  "pick": "movie:1400940",
   "wall_style": 3
  },
  "discover/new-movies": {
+  "cover_style": 2,
   "history": [
+   "movie:1263337",
    "movie:1301248",
    "movie:1765072",
    "movie:1255833",
@@ -135,11 +165,13 @@
    "movie:1300968"
   ],
   "period": 23,
-  "pick": "movie:1301248",
+  "pick": "movie:1263337",
   "wall_style": 3
  },
  "discover/new-series": {
+  "cover_style": 2,
   "history": [
+   "tv:2224",
    "tv:65733",
    "tv:33238",
    "tv:37678",
@@ -148,11 +180,13 @@
    "tv:81723"
   ],
   "period": 23,
-  "pick": "tv:65733",
+  "pick": "tv:2224",
   "wall_style": 3
  },
  "discover/top-movies": {
+  "cover_style": 2,
   "history": [
+   "movie:157336",
    "movie:687163",
    "movie:1726",
    "movie:693134",
@@ -161,11 +195,13 @@
    "movie:969681"
   ],
   "period": 23,
-  "pick": "movie:687163",
+  "pick": "movie:157336",
   "wall_style": 3
  },
  "discover/top-series": {
+  "cover_style": 2,
   "history": [
+   "tv:1416",
    "tv:2316",
    "tv:79744",
    "tv:1413",
@@ -174,11 +210,13 @@
    "tv:84773"
   ],
   "period": 23,
-  "pick": "tv:2316",
+  "pick": "tv:1416",
   "wall_style": 3
  },
  "discover/trending-movies": {
+  "cover_style": 2,
   "history": [
+   "movie:1368337",
    "movie:1153576",
    "movie:1255833",
    "movie:1137888",
@@ -187,11 +225,13 @@
    "movie:1003596"
   ],
   "period": 23,
-  "pick": "movie:1153576",
+  "pick": "movie:1368337",
   "wall_style": 3
  },
  "discover/trending-tv": {
+  "cover_style": 2,
   "history": [
+   "tv:326247",
    "tv:84773",
    "tv:302987",
    "tv:258862",
@@ -200,80 +240,96 @@
    "tv:294607"
   ],
   "period": 23,
-  "pick": "tv:84773",
+  "pick": "tv:326247",
   "wall_style": 3
  },
  "genres/action": {
+  "cover_style": 2,
   "history": [
+   "movie:1726",
    "movie:969681",
    "movie:1153576",
    "movie:1300968"
   ],
   "period": 23,
-  "pick": "movie:969681"
+  "pick": "movie:1726"
  },
  "genres/adventure": {
+  "cover_style": 2,
   "history": [
+   "movie:969681",
    "movie:1263337",
    "movie:1368337",
    "movie:1300968"
   ],
   "period": 23,
-  "pick": "movie:1263337"
+  "pick": "movie:969681"
  },
  "genres/comedy": {
+  "cover_style": 2,
   "history": [
+   "movie:680",
    "movie:772",
    "movie:1084244",
    "movie:771"
   ],
   "period": 23,
-  "pick": "movie:772"
+  "pick": "movie:680"
  },
  "genres/drama": {
+  "cover_style": 2,
   "history": [
+   "movie:497",
    "movie:238",
    "movie:278",
    "movie:157336"
   ],
   "period": 23,
-  "pick": "movie:238"
+  "pick": "movie:497"
  },
  "genres/horror": {
+  "cover_style": 2,
   "history": [
+   "movie:1400837",
    "movie:1339713",
    "movie:1423191",
    "movie:1400940"
   ],
   "period": 23,
-  "pick": "movie:1339713"
+  "pick": "movie:1400837"
  },
  "genres/mystery": {
+  "cover_style": 2,
   "history": [
+   "movie:1083381",
    "movie:1101383",
    "movie:1084242",
    "movie:414906"
   ],
   "period": 23,
-  "pick": "movie:1101383"
+  "pick": "movie:1083381"
  },
  "genres/science-fiction": {
+  "cover_style": 2,
   "history": [
+   "movie:1423191",
    "movie:1400940",
    "movie:755898",
    "movie:1300968"
   ],
   "period": 23,
-  "pick": "movie:1400940"
+  "pick": "movie:1423191"
  },
  "genres/thriller": {
+  "cover_style": 2,
   "history": [
+   "movie:755898",
    "movie:155",
    "movie:1263337",
    "movie:1400940"
   ],
   "period": 23,
-  "pick": "movie:155"
+  "pick": "movie:755898"
  },
  "networks/a-e": {
   "history": [
