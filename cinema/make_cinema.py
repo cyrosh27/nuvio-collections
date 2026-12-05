@@ -38,7 +38,8 @@ PARAMS = {"withGenres": "with_genres", "withoutGenres": "without_genres",
           "withKeywords": "with_keywords", "withoutKeywords": "without_keywords",
           "withOriginalLanguage": "with_original_language",
           "withOriginCountry": "with_origin_country", "withCompanies": "with_companies",
-          "withNetworks": "with_networks"}
+          "withNetworks": "with_networks", "watchRegion": "watch_region",
+          "withWatchProviders": "with_watch_providers"}
 
 
 def get(path, **params):
