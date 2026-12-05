@@ -118,57 +118,63 @@
  },
  "discover/new-movies": {
   "history": [
+   "movie:1255833",
    "movie:1137888",
    "movie:969681",
    "movie:1300968"
   ],
   "period": 23,
-  "pick": "movie:1137888"
+  "pick": "movie:1255833"
  },
  "discover/new-series": {
   "history": [
+   "tv:37678",
    "tv:22980",
    "tv:456",
    "tv:81723"
   ],
   "period": 23,
-  "pick": "tv:22980"
+  "pick": "tv:37678"
  },
  "discover/top-movies": {
   "history": [
+   "movie:693134",
    "movie:755898",
    "movie:771",
    "movie:969681"
   ],
   "period": 23,
-  "pick": "movie:755898"
+  "pick": "movie:693134"
  },
  "discover/top-series": {
   "history": [
+   "tv:1413",
    "tv:2691",
    "tv:4057",
    "tv:84773"
   ],
   "period": 23,
-  "pick": "tv:2691"
+  "pick": "tv:1413"
  },
  "discover/trending-movies": {
   "history": [
+   "movie:1137888",
    "movie:1170608",
    "movie:1400940",
    "movie:1003596"
   ],
   "period": 23,
-  "pick": "movie:1170608"
+  "pick": "movie:1137888"
  },
  "discover/trending-tv": {
   "history": [
+   "tv:258862",
    "tv:259909",
    "tv:171802",
    "tv:294607"
   ],
   "period": 23,
-  "pick": "tv:259909"
+  "pick": "tv:258862"
  },
  "genres/action": {
   "history": [
