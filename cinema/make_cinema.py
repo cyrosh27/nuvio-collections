@@ -2,7 +2,9 @@
 
 Reads cinema/spec.json (written by build_collections.py in the streaming-setup project) and
 writes cinema/<collection>/<slug>-cover.jpg. Entries with "wall" also get a 1920x1080
-poster wall of the folder's titles (the large image), redrawn with the cover. Each folder keeps its picture for one period
+poster wall of the folder's titles (the large image), redrawn with the cover unless
+"wall_rotate" is false. Entries with style "poster" get a 2:3 cover instead: a textless show
+poster with the folder logo (Networks). Each folder keeps its picture for one period
 (14 days); in a new period it takes the most popular title it did not use recently.
 The pick is kept in cinema/state.json, so runs inside one period change nothing.
 
@@ -11,6 +13,7 @@ Usage: python cinema/make_cinema.py [--force] [--only SLUG]
 Exit 1 when a folder has no cover at all after the run.
 """
 import argparse
+import concurrent.futures
 import datetime
 import io
 import json
@@ -80,7 +83,7 @@ def results(entry):
     else:
         base = {PARAMS[k]: v for k, v in src.get("filters", {}).items() if k in PARAMS and v}
         animated = "16" in base.get("with_genres", "") or "210024" in base.get("with_keywords", "")
-        if not animated and entry["slug"] != "family":  # cartoons only in animated folders
+        if not animated and not src.get("animation") and entry["slug"] != "family":  # cartoons only in animated folders
             base["without_genres"] = ",".join(filter(None, [base.get("without_genres"), "16"]))
         for min_votes in (500, 50, 0):  # relax when a niche genre has few titles
             out = []
@@ -104,13 +107,17 @@ def poster_wall(posters, title, dest, WW=1920, WH=1080):
     streaming backdrops)."""
     pw, ph, gap, cols, rows = 210, 315, 18, 11, 7
     wall = Image.new("RGB", (cols * (pw + gap), rows * (ph + gap)), (10, 10, 12))
-    cache, i = {}, 0
+    def load(name):
+        data = fetch_bytes("https://image.tmdb.org/t/p/w342" + name)
+        return name, Image.open(io.BytesIO(data)).convert("RGB").resize((pw, ph))
+
+    need = list(dict.fromkeys(posters[i % len(posters)] for i in range(rows * cols)))
+    with concurrent.futures.ThreadPoolExecutor(8) as pool:
+        cache = dict(pool.map(load, need))
+    i = 0
     for r in range(rows):
         for c in range(cols):
             name = posters[i % len(posters)]
-            if name not in cache:
-                data = fetch_bytes("https://image.tmdb.org/t/p/w342" + name)
-                cache[name] = Image.open(io.BytesIO(data)).convert("RGB").resize((pw, ph))
             off = (ph // 2) if c % 2 else 0
             wall.paste(cache[name], (c * (pw + gap), r * (ph + gap) - off))
             i += 1
@@ -121,6 +128,15 @@ def poster_wall(posters, title, dest, WW=1920, WH=1080):
     fade = Image.linear_gradient("L").rotate(-90).resize((WW, WH))  # 255 left -> 0 right
     fade = fade.point(lambda v: int(255 * max(0.0, (v / 255 - 0.3) / 0.7) ** 0.8))
     img = Image.composite(Image.new("RGB", (WW, WH), (8, 8, 10)), img, fade)
+    if title:
+        img = add_hero_title(img, title, WW, WH)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_suffix(".tmp.jpg")
+    img.save(tmp, quality=86, optimize=True)
+    os.replace(tmp, dest)
+
+
+def add_hero_title(img, title, WW, WH):
     cx, cy = WW * 0.70, WH * 0.40
     halo = Image.new("L", (WW, WH), 0)  # soft dark area so the title reads over busy posters
     ImageDraw.Draw(halo).ellipse([cx - WW * 0.34, cy - WH * 0.20, cx + WW * 0.34, cy + WH * 0.20],
@@ -128,10 +144,7 @@ def poster_wall(posters, title, dest, WW=1920, WH=1080):
     img = Image.composite(Image.new("RGB", (WW, WH), (0, 0, 0)), img,
                           halo.filter(ImageFilter.GaussianBlur(90)))
     draw_title(img, title, cx, cy, WW * 0.50, 128)  # where Nuvio shows the hero
-    dest.parent.mkdir(parents=True, exist_ok=True)
-    tmp = dest.with_suffix(".tmp.jpg")
-    img.save(tmp, quality=86, optimize=True)
-    os.replace(tmp, dest)
+    return img
 
 
 def wall_ok(entry, st):
@@ -143,7 +156,8 @@ def draw_wall(entry, st):
     posters = list(dict.fromkeys(r["poster_path"] for r in results(entry) if r.get("poster_path")))
     if len(posters) < 8:
         raise RuntimeError(f"only {len(posters)} posters for the wall")
-    poster_wall(posters[:40], entry["title"], HERE.parent / entry["wall"])
+    title = None if entry.get("style") == "poster" else entry["title"]  # Nuvio shows the logo
+    poster_wall(posters[:40], title, HERE.parent / entry["wall"])
     st["wall_style"] = WALL_STYLE
 
 
@@ -189,6 +203,46 @@ def draw_title(im, title, cx, cy, max_w, size):
         x += font.getlength(c) + spacing
     d.line([(cx - 14 * k, y - 16 * k), (cx + 14 * k, y - 16 * k)], fill=(230, 230, 230),
            width=max(2, round(2 * k)))
+
+
+def textless_poster(media, tmdb_id):
+    try:
+        data = get(f"{media}/{tmdb_id}/images", include_image_language="null")
+        posters = sorted(data.get("posters", []), key=lambda b: -b.get("vote_average", 0))
+        return posters[0]["file_path"] if posters else None
+    except Exception:
+        return None
+
+
+def draw_poster(entry, media, tmdb_id, back, dest, PW=600, PH=900):
+    """2:3 cover: a show's textless poster (or its backdrop, cropped), darkened towards the
+    bottom, with the folder logo in the middle."""
+    path = textless_poster(media, tmdb_id)
+    im = Image.open(io.BytesIO(fetch_bytes(IMG + (path or back)))).convert("RGB")
+    s = max(PW / im.width, PH / im.height)
+    im = im.resize((round(im.width * s), round(im.height * s)), Image.LANCZOS)
+    left, top = (im.width - PW) // 2, (im.height - PH) // 2
+    im = im.crop((left, top, left + PW, top + PH))
+    black = Image.new("RGB", (PW, PH), (0, 0, 0))
+    im = Image.blend(im, black, 0.15)
+    shade = Image.linear_gradient("L").resize((PW, PH))  # 0 top -> 255 bottom
+    shade = shade.point(lambda v: int(200 * max(0.0, (v / 255 - 0.35) / 0.65)))
+    im = Image.composite(black, im, shade)
+    if entry.get("logo") and (HERE.parent / entry["logo"]).exists():
+        logo = Image.open(HERE.parent / entry["logo"]).convert("RGBA")
+        logo = logo.crop(logo.getbbox() or (0, 0, logo.width, logo.height))
+        k = min(PW * 0.72 / logo.width, PH * 0.20 / logo.height)
+        logo = logo.resize((round(logo.width * k), round(logo.height * k)), Image.LANCZOS)
+        x, y = (PW - logo.width) // 2, round(PH * 0.58 - logo.height / 2)
+        glow = Image.new("L", (PW, PH), 0)
+        glow.paste(logo.getchannel("A"), (x, y))
+        glow = glow.filter(ImageFilter.GaussianBlur(18)).point(lambda v: int(v * 0.8))
+        im = Image.composite(black, im, glow)
+        im.paste(logo, (x, y), logo)
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    tmp = dest.with_suffix(".tmp.jpg")
+    im.save(tmp, quality=88, optimize=True)
+    os.replace(tmp, dest)
 
 
 def draw(photo_bytes, title, dest):
@@ -252,12 +306,15 @@ def main():
                 continue
             media, tmdb_id, back = (fresh or pool)[0]
             if not dest.exists() or st.get("pick") != f"{media}:{tmdb_id}":
-                path = textless_backdrop(media, tmdb_id, back)
-                draw(fetch_bytes(IMG + path), entry["title"], dest)
+                if entry.get("style") == "poster":
+                    draw_poster(entry, media, tmdb_id, back, dest)
+                else:
+                    path = textless_backdrop(media, tmdb_id, back)
+                    draw(fetch_bytes(IMG + path), entry["title"], dest)
                 changed += 1
-                if "wall" in entry:
+                if "wall" in entry and entry.get("wall_rotate", True):
                     draw_wall(entry, st)
-            elif not wall_ok(entry, st):
+            if not wall_ok(entry, st):
                 draw_wall(entry, st)
             st.update(period=period, pick=f"{media}:{tmdb_id}")
             taken.add(st["pick"])

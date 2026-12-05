@@ -372,5 +372,1445 @@
     "withOriginalLanguage": "en"
    }
   }
+ },
+ {
+  "collection": "networks",
+  "slug": "a-e",
+  "title": "A&E",
+  "style": "poster",
+  "path": "cinema/networks/a-e-cover.jpg",
+  "wall": "cinema/networks/a-e-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/a-e/a-e-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "129"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "abc",
+  "title": "ABC",
+  "style": "poster",
+  "path": "cinema/networks/abc-cover.jpg",
+  "wall": "cinema/networks/abc-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/abc/abc-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "2"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "abc-au",
+  "title": "ABC TV (AU)",
+  "style": "poster",
+  "path": "cinema/networks/abc-au-cover.jpg",
+  "wall": "cinema/networks/abc-au-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/abc-au/abc-au-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "18"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "adult-swim",
+  "title": "Adult Swim",
+  "style": "poster",
+  "path": "cinema/networks/adult-swim-cover.jpg",
+  "wall": "cinema/networks/adult-swim-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/adult-swim/adult-swim-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "80"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "amc",
+  "title": "AMC",
+  "style": "poster",
+  "path": "cinema/networks/amc-cover.jpg",
+  "wall": "cinema/networks/amc-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/amc/amc-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "174"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "animal-planet",
+  "title": "Animal Planet",
+  "style": "poster",
+  "path": "cinema/networks/animal-planet-cover.jpg",
+  "wall": "cinema/networks/animal-planet-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/animal-planet/animal-planet-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "91"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "bbc-america",
+  "title": "BBC America",
+  "style": "poster",
+  "path": "cinema/networks/bbc-america-cover.jpg",
+  "wall": "cinema/networks/bbc-america-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/bbc-america/bbc-america-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "493"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "bbc-four",
+  "title": "BBC Four",
+  "style": "poster",
+  "path": "cinema/networks/bbc-four-cover.jpg",
+  "wall": "cinema/networks/bbc-four-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/bbc-four/bbc-four-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "100"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "bbc-one",
+  "title": "BBC One",
+  "style": "poster",
+  "path": "cinema/networks/bbc-one-cover.jpg",
+  "wall": "cinema/networks/bbc-one-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/bbc-one/bbc-one-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "4"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "bbc-three",
+  "title": "BBC Three",
+  "style": "poster",
+  "path": "cinema/networks/bbc-three-cover.jpg",
+  "wall": "cinema/networks/bbc-three-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/bbc-three/bbc-three-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "3"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "bbc-two",
+  "title": "BBC Two",
+  "style": "poster",
+  "path": "cinema/networks/bbc-two-cover.jpg",
+  "wall": "cinema/networks/bbc-two-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/bbc-two/bbc-two-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "332"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "bet",
+  "title": "BET",
+  "style": "poster",
+  "path": "cinema/networks/bet-cover.jpg",
+  "wall": "cinema/networks/bet-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/bet/bet-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "24"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "bravo",
+  "title": "Bravo",
+  "style": "poster",
+  "path": "cinema/networks/bravo-cover.jpg",
+  "wall": "cinema/networks/bravo-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/bravo/bravo-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "74"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "canal-plus",
+  "title": "Canal+",
+  "style": "poster",
+  "path": "cinema/networks/canal-plus-cover.jpg",
+  "wall": "cinema/networks/canal-plus-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/canal-plus/canal-plus-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "285"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "cartoon-network",
+  "title": "Cartoon Network",
+  "style": "poster",
+  "path": "cinema/networks/cartoon-network-cover.jpg",
+  "wall": "cinema/networks/cartoon-network-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/cartoon-network/cartoon-network-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "56"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "cbc",
+  "title": "CBC",
+  "style": "poster",
+  "path": "cinema/networks/cbc-cover.jpg",
+  "wall": "cinema/networks/cbc-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/cbc/cbc-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "23"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "cbs",
+  "title": "CBS",
+  "style": "poster",
+  "path": "cinema/networks/cbs-cover.jpg",
+  "wall": "cinema/networks/cbs-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/cbs/cbs-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "16"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "channel-4",
+  "title": "Channel 4",
+  "style": "poster",
+  "path": "cinema/networks/channel-4-cover.jpg",
+  "wall": "cinema/networks/channel-4-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/channel-4/channel-4-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "26"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "channel-5",
+  "title": "Channel 5",
+  "style": "poster",
+  "path": "cinema/networks/channel-5-cover.jpg",
+  "wall": "cinema/networks/channel-5-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/channel-5/channel-5-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "99"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "cinemax",
+  "title": "Cinemax",
+  "style": "poster",
+  "path": "cinema/networks/cinemax-cover.jpg",
+  "wall": "cinema/networks/cinemax-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/cinemax/cinemax-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "359"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "comedy-central",
+  "title": "Comedy Central",
+  "style": "poster",
+  "path": "cinema/networks/comedy-central-cover.jpg",
+  "wall": "cinema/networks/comedy-central-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/comedy-central/comedy-central-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "47"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "cooking-channel",
+  "title": "Cooking Channel",
+  "style": "poster",
+  "path": "cinema/networks/cooking-channel-cover.jpg",
+  "wall": "cinema/networks/cooking-channel-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/cooking-channel/cooking-channel-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "506"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "ctv",
+  "title": "CTV",
+  "style": "poster",
+  "path": "cinema/networks/ctv-cover.jpg",
+  "wall": "cinema/networks/ctv-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/ctv/ctv-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "110"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "dave",
+  "title": "Dave",
+  "style": "poster",
+  "path": "cinema/networks/dave-cover.jpg",
+  "wall": "cinema/networks/dave-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/dave/dave-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "388"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "discovery",
+  "title": "Discovery",
+  "style": "poster",
+  "path": "cinema/networks/discovery-cover.jpg",
+  "wall": "cinema/networks/discovery-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/discovery/discovery-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "64"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "disney-channel",
+  "title": "Disney Channel",
+  "style": "poster",
+  "path": "cinema/networks/disney-channel-cover.jpg",
+  "wall": "cinema/networks/disney-channel-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/disney-channel/disney-channel-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "54"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "disney-junior",
+  "title": "Disney Junior",
+  "style": "poster",
+  "path": "cinema/networks/disney-junior-cover.jpg",
+  "wall": "cinema/networks/disney-junior-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/disney-junior/disney-junior-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "281"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "disney-xd",
+  "title": "Disney XD",
+  "style": "poster",
+  "path": "cinema/networks/disney-xd-cover.jpg",
+  "wall": "cinema/networks/disney-xd-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/disney-xd/disney-xd-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "44"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "e",
+  "title": "E!",
+  "style": "poster",
+  "path": "cinema/networks/e-cover.jpg",
+  "wall": "cinema/networks/e-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/e/e-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "76"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "e4",
+  "title": "E4",
+  "style": "poster",
+  "path": "cinema/networks/e4-cover.jpg",
+  "wall": "cinema/networks/e4-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/e4/e4-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "136"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "food-network",
+  "title": "Food Network",
+  "style": "poster",
+  "path": "cinema/networks/food-network-cover.jpg",
+  "wall": "cinema/networks/food-network-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/food-network/food-network-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "143"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "fox",
+  "title": "FOX",
+  "style": "poster",
+  "path": "cinema/networks/fox-cover.jpg",
+  "wall": "cinema/networks/fox-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/fox/fox-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "19"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "freeform",
+  "title": "Freeform",
+  "style": "poster",
+  "path": "cinema/networks/freeform-cover.jpg",
+  "wall": "cinema/networks/freeform-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/freeform/freeform-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "1267"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "fx",
+  "title": "FX",
+  "style": "poster",
+  "path": "cinema/networks/fx-cover.jpg",
+  "wall": "cinema/networks/fx-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/fx/fx-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "88"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "game-show-network",
+  "title": "Game Show Network",
+  "style": "poster",
+  "path": "cinema/networks/game-show-network-cover.jpg",
+  "wall": "cinema/networks/game-show-network-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/game-show-network/game-show-network-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "252"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "hallmark-channel",
+  "title": "Hallmark Channel",
+  "style": "poster",
+  "path": "cinema/networks/hallmark-channel-cover.jpg",
+  "wall": "cinema/networks/hallmark-channel-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/hallmark-channel/hallmark-channel-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "384"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "hallmark-mystery",
+  "title": "Hallmark Mystery",
+  "style": "poster",
+  "path": "cinema/networks/hallmark-mystery-cover.jpg",
+  "wall": "cinema/networks/hallmark-mystery-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/hallmark-mystery/hallmark-mystery-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "2024"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "hbo",
+  "title": "HBO",
+  "style": "poster",
+  "path": "cinema/networks/hbo-cover.jpg",
+  "wall": "cinema/networks/hbo-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/hbo/hbo-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "49"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "hgtv",
+  "title": "HGTV",
+  "style": "poster",
+  "path": "cinema/networks/hgtv-cover.jpg",
+  "wall": "cinema/networks/hgtv-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/hgtv/hgtv-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "210"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "history",
+  "title": "History",
+  "style": "poster",
+  "path": "cinema/networks/history-cover.jpg",
+  "wall": "cinema/networks/history-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/history/history-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "65"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "ifc",
+  "title": "IFC",
+  "style": "poster",
+  "path": "cinema/networks/ifc-cover.jpg",
+  "wall": "cinema/networks/ifc-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/ifc/ifc-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "124"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "investigation-discovery",
+  "title": "Investigation Discovery",
+  "style": "poster",
+  "path": "cinema/networks/investigation-discovery-cover.jpg",
+  "wall": "cinema/networks/investigation-discovery-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/investigation-discovery/investigation-discovery-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "244"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "itv",
+  "title": "ITV",
+  "style": "poster",
+  "path": "cinema/networks/itv-cover.jpg",
+  "wall": "cinema/networks/itv-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/itv/itv-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "9"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "itv2",
+  "title": "ITV2",
+  "style": "poster",
+  "path": "cinema/networks/itv2-cover.jpg",
+  "wall": "cinema/networks/itv2-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/itv2/itv2-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "149"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "jtbc",
+  "title": "JTBC",
+  "style": "poster",
+  "path": "cinema/networks/jtbc-cover.jpg",
+  "wall": "cinema/networks/jtbc-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/jtbc/jtbc-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "885"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "lifetime",
+  "title": "Lifetime",
+  "style": "poster",
+  "path": "cinema/networks/lifetime-cover.jpg",
+  "wall": "cinema/networks/lifetime-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/lifetime/lifetime-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "34"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "magnolia-network",
+  "title": "Magnolia Network",
+  "style": "poster",
+  "path": "cinema/networks/magnolia-network-cover.jpg",
+  "wall": "cinema/networks/magnolia-network-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/magnolia-network/magnolia-network-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "4586"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "metv",
+  "title": "MeTV",
+  "style": "poster",
+  "path": "cinema/networks/metv-cover.jpg",
+  "wall": "cinema/networks/metv-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/metv/metv-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "1618"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "motortrend",
+  "title": "MotorTrend",
+  "style": "poster",
+  "path": "cinema/networks/motortrend-cover.jpg",
+  "wall": "cinema/networks/motortrend-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/motortrend/motortrend-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "2470"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "mtv",
+  "title": "MTV",
+  "style": "poster",
+  "path": "cinema/networks/mtv-cover.jpg",
+  "wall": "cinema/networks/mtv-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/mtv/mtv-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "33"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "nat-geo-wild",
+  "title": "Nat Geo Wild",
+  "style": "poster",
+  "path": "cinema/networks/nat-geo-wild-cover.jpg",
+  "wall": "cinema/networks/nat-geo-wild-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/nat-geo-wild/nat-geo-wild-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "443"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "national-geographic",
+  "title": "National Geographic",
+  "style": "poster",
+  "path": "cinema/networks/national-geographic-cover.jpg",
+  "wall": "cinema/networks/national-geographic-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/national-geographic/national-geographic-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "43"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "nbc",
+  "title": "NBC",
+  "style": "poster",
+  "path": "cinema/networks/nbc-cover.jpg",
+  "wall": "cinema/networks/nbc-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/nbc/nbc-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "6"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "nickelodeon",
+  "title": "Nickelodeon",
+  "style": "poster",
+  "path": "cinema/networks/nickelodeon-cover.jpg",
+  "wall": "cinema/networks/nickelodeon-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/nickelodeon/nickelodeon-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "13"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "own",
+  "title": "OWN",
+  "style": "poster",
+  "path": "cinema/networks/own-cover.jpg",
+  "wall": "cinema/networks/own-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/own/own-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "827"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "oxygen",
+  "title": "Oxygen",
+  "style": "poster",
+  "path": "cinema/networks/oxygen-cover.jpg",
+  "wall": "cinema/networks/oxygen-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/oxygen/oxygen-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "132"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "paramount-network",
+  "title": "Paramount Network",
+  "style": "poster",
+  "path": "cinema/networks/paramount-network-cover.jpg",
+  "wall": "cinema/networks/paramount-network-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/paramount-network/paramount-network-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "2076"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "pbs",
+  "title": "PBS",
+  "style": "poster",
+  "path": "cinema/networks/pbs-cover.jpg",
+  "wall": "cinema/networks/pbs-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/pbs/pbs-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "14"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "science-channel",
+  "title": "Science Channel",
+  "style": "poster",
+  "path": "cinema/networks/science-channel-cover.jpg",
+  "wall": "cinema/networks/science-channel-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/science-channel/science-channel-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "95"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "showtime",
+  "title": "Showtime",
+  "style": "poster",
+  "path": "cinema/networks/showtime-cover.jpg",
+  "wall": "cinema/networks/showtime-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/showtime/showtime-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "67"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "sky-atlantic",
+  "title": "Sky Atlantic",
+  "style": "poster",
+  "path": "cinema/networks/sky-atlantic-cover.jpg",
+  "wall": "cinema/networks/sky-atlantic-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/sky-atlantic/sky-atlantic-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "1063"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "sky-max",
+  "title": "Sky Max",
+  "style": "poster",
+  "path": "cinema/networks/sky-max-cover.jpg",
+  "wall": "cinema/networks/sky-max-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/sky-max/sky-max-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "5237"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "smithsonian-channel",
+  "title": "Smithsonian Channel",
+  "style": "poster",
+  "path": "cinema/networks/smithsonian-channel-cover.jpg",
+  "wall": "cinema/networks/smithsonian-channel-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/smithsonian-channel/smithsonian-channel-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "658"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "starz",
+  "title": "STARZ",
+  "style": "poster",
+  "path": "cinema/networks/starz-cover.jpg",
+  "wall": "cinema/networks/starz-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/starz/starz-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "318"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "sundance-tv",
+  "title": "SundanceTV",
+  "style": "poster",
+  "path": "cinema/networks/sundance-tv-cover.jpg",
+  "wall": "cinema/networks/sundance-tv-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/sundance-tv/sundance-tv-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "270"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "syfy",
+  "title": "Syfy",
+  "style": "poster",
+  "path": "cinema/networks/syfy-cover.jpg",
+  "wall": "cinema/networks/syfy-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/syfy/syfy-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "77"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "tbs",
+  "title": "TBS",
+  "style": "poster",
+  "path": "cinema/networks/tbs-cover.jpg",
+  "wall": "cinema/networks/tbs-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/tbs/tbs-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "68"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "the-cw",
+  "title": "The CW",
+  "style": "poster",
+  "path": "cinema/networks/the-cw-cover.jpg",
+  "wall": "cinema/networks/the-cw-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/the-cw/the-cw-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "71"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "tlc",
+  "title": "TLC",
+  "style": "poster",
+  "path": "cinema/networks/tlc-cover.jpg",
+  "wall": "cinema/networks/tlc-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/tlc/tlc-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "84"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "tnt",
+  "title": "TNT",
+  "style": "poster",
+  "path": "cinema/networks/tnt-cover.jpg",
+  "wall": "cinema/networks/tnt-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/tnt/tnt-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "41"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "tokyo-mx",
+  "title": "Tokyo MX",
+  "style": "poster",
+  "path": "cinema/networks/tokyo-mx-cover.jpg",
+  "wall": "cinema/networks/tokyo-mx-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/tokyo-mx/tokyo-mx-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "614"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "travel-channel",
+  "title": "Travel Channel",
+  "style": "poster",
+  "path": "cinema/networks/travel-channel-cover.jpg",
+  "wall": "cinema/networks/travel-channel-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/travel-channel/travel-channel-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "209"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "trutv",
+  "title": "truTV",
+  "style": "poster",
+  "path": "cinema/networks/trutv-cover.jpg",
+  "wall": "cinema/networks/trutv-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/trutv/trutv-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "364"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "tv-land",
+  "title": "TV Land",
+  "style": "poster",
+  "path": "cinema/networks/tv-land-cover.jpg",
+  "wall": "cinema/networks/tv-land-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/tv-land/tv-land-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "397"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "tv-tokyo",
+  "title": "TV Tokyo",
+  "style": "poster",
+  "path": "cinema/networks/tv-tokyo-cover.jpg",
+  "wall": "cinema/networks/tv-tokyo-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/tv-tokyo/tv-tokyo-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "98"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "tvn",
+  "title": "tvN",
+  "style": "poster",
+  "path": "cinema/networks/tvn-cover.jpg",
+  "wall": "cinema/networks/tvn-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/tvn/tvn-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "866"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "usa-network",
+  "title": "USA Network",
+  "style": "poster",
+  "path": "cinema/networks/usa-network-cover.jpg",
+  "wall": "cinema/networks/usa-network-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/usa-network/usa-network-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "30"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "vh1",
+  "title": "VH1",
+  "style": "poster",
+  "path": "cinema/networks/vh1-cover.jpg",
+  "wall": "cinema/networks/vh1-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/vh1/vh1-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "158"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "vice-tv",
+  "title": "Vice TV",
+  "style": "poster",
+  "path": "cinema/networks/vice-tv-cover.jpg",
+  "wall": "cinema/networks/vice-tv-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/vice-tv/vice-tv-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "3706"
+   }
+  }
+ },
+ {
+  "collection": "networks",
+  "slug": "we-tv",
+  "title": "WE tv",
+  "style": "poster",
+  "path": "cinema/networks/we-tv-cover.jpg",
+  "wall": "cinema/networks/we-tv-backdrop.jpg",
+  "wall_rotate": false,
+  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/we-tv/we-tv-logo.png",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "animation": true,
+   "filters": {
+    "withNetworks": "448"
+   }
+  }
  }
 ]
