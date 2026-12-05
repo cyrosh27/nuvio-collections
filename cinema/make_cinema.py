@@ -38,6 +38,7 @@ EPOCH = datetime.date(2026, 1, 5)  # a Monday
 HISTORY = 12                       # titles a folder must not reuse
 W, H = 960, 540
 WALL_STYLE = 3                     # bump to redraw every wall once
+COVER_STYLE = 2                    # bump to redraw every landscape cover once
 LOGO_BOX = (220, 100)              # Nuvio Modern hero: logo fits in 220 x 100 dp
 
 # Nuvio filter names -> TMDB /discover parameters (the ones that matter for a picture)
@@ -136,6 +137,10 @@ def poster_wall(posters, dest, WW=1920, WH=1080):
     os.replace(tmp, dest)
 
 
+def cover_ok(entry, st):
+    return entry.get("style") == "poster" or st.get("cover_style") == COVER_STYLE
+
+
 def wall_ok(entry, st):
     return "wall" not in entry or ((HERE.parent / entry["wall"]).exists()
                                    and st.get("wall_style") == WALL_STYLE)
@@ -161,9 +166,10 @@ def textless_backdrop(media, tmdb_id, fallback):
     return fallback
 
 
-def draw_title(im, title, cx, cy, max_w, size):
-    """Cinema title: bold letter-spaced capitals with a soft shadow and a short line above,
-    centred on (cx, cy). Sizes scale from the 64 px cover title."""
+def draw_title(im, title, cx, cy, max_w, size, align="center"):
+    """Cinema title: bold letter-spaced capitals with a soft shadow. Centred on (cx, cy) with
+    a short line above, or (align="left") starting at cx with a vertical bar on its left.
+    Sizes scale from the 64 px cover title."""
     text = title.upper()
     k = size / 64
     spacing = max(2, round(6 * k))
@@ -177,7 +183,8 @@ def draw_title(im, title, cx, cy, max_w, size):
         spacing = max(2, size // 11)
         font = ImageFont.truetype(str(FONT), size)
     k = size / 64
-    x0, y = cx - width(font, spacing) / 2, cy - font.getmetrics()[0] / 2
+    x0 = cx if align == "left" else cx - width(font, spacing) / 2
+    y = cy - font.getmetrics()[0] / 2
 
     shadow = Image.new("RGBA", im.size, (0, 0, 0, 0))
     sd, x = ImageDraw.Draw(shadow), x0
@@ -190,8 +197,13 @@ def draw_title(im, title, cx, cy, max_w, size):
     for c in text:
         d.text((x, y), c, font=font, fill=(245, 245, 245))
         x += font.getlength(c) + spacing
-    d.line([(cx - 14 * k, y - 16 * k), (cx + 14 * k, y - 16 * k)], fill=(230, 230, 230),
-           width=max(2, round(2 * k)))
+    if align == "left":
+        top, bottom = y + font.getbbox("H")[1], y + font.getbbox("H")[3]
+        d.line([(x0 - 22 * k, top), (x0 - 22 * k, bottom)], fill=(235, 235, 235),
+               width=max(4, round(6 * k)))
+    else:
+        d.line([(cx - 14 * k, y - 16 * k), (cx + 14 * k, y - 16 * k)], fill=(230, 230, 230),
+               width=max(2, round(2 * k)))
 
 
 def draw_logo(title, dest, size=160):
@@ -283,13 +295,13 @@ def draw(photo_bytes, title, dest):
     left, top = (im.width - W) // 2, (im.height - H) // 2
     im = im.crop((left, top, left + W, top + H))
     black = Image.new("RGB", (W, H), (0, 0, 0))
-    im = Image.blend(im, black, 0.38)
-    vignette = Image.new("L", (W, H), 0)
-    ImageDraw.Draw(vignette).ellipse([-W * 0.25, -H * 0.35, W * 1.25, H * 1.35], fill=255)
-    vignette = vignette.filter(ImageFilter.GaussianBlur(120))
-    im = Image.composite(im, Image.blend(im, black, 0.65), vignette)
+    im = Image.blend(im, black, 0.12)
+    shade = Image.new("L", (W, H), 0)  # dark corner behind the title, bottom left
+    ImageDraw.Draw(shade).ellipse([-W * 0.45, H * 0.45, W * 0.75, H * 1.55], fill=215)
+    shade = shade.filter(ImageFilter.GaussianBlur(110))
+    im = Image.composite(black, im, shade)
 
-    draw_title(im, title, W / 2, H / 2, W * 0.84, 64)
+    draw_title(im, title, W * 0.08, H * 0.82, W * 0.62, 56, align="left")
 
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(".tmp.jpg")
@@ -318,7 +330,7 @@ def main():
         st = state.get(f"{entry['collection']}/{entry['slug']}", {})
         return (args.force or st.get("period") != period
                 or not (HERE.parent / entry["path"]).exists()
-                or not wall_ok(entry, st))
+                or not wall_ok(entry, st) or not cover_ok(entry, st))
 
     # a picture is used by one folder only: keep the picks of folders that stay as they are
     taken = {state[f"{e['collection']}/{e['slug']}"].get("pick") for e in spec
@@ -339,17 +351,20 @@ def main():
             used = set(st["history"])
             pool = [c for c in pool if f"{c[0]}:{c[1]}" not in taken] or pool
             fresh = [c for c in pool if f"{c[0]}:{c[1]}" not in used]
-            if not fresh and dest.exists() and wall_ok(entry, st) and not args.force:
+            if (not fresh and dest.exists() and wall_ok(entry, st) and cover_ok(entry, st)
+                    and not args.force):
                 st["period"] = period  # nothing new to show: keep the current cover
                 taken.add(st.get("pick"))
                 continue
             media, tmdb_id, back = (fresh or pool)[0]
-            if not dest.exists() or st.get("pick") != f"{media}:{tmdb_id}":
+            if (not dest.exists() or st.get("pick") != f"{media}:{tmdb_id}"
+                    or not cover_ok(entry, st)):
                 if entry.get("style") == "poster":
                     draw_poster(entry, media, tmdb_id, back, dest)
                 else:
                     path = textless_backdrop(media, tmdb_id, back)
                     draw(fetch_bytes(IMG + path), entry["title"], dest)
+                    st["cover_style"] = COVER_STYLE
                 changed += 1
                 if "wall" in entry and entry.get("wall_rotate", True):
                     draw_wall(entry, st)
