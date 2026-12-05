@@ -277,7 +277,7 @@
   "period": 23,
   "pick": "movie:1726"
  },
- "genres/adventure": {
+ "all-genres/adventure": {
   "cover_style": 2,
   "history": [
    "movie:969681",
@@ -299,7 +299,7 @@
   "period": 23,
   "pick": "movie:680"
  },
- "genres/drama": {
+ "all-genres/drama": {
   "cover_style": 2,
   "history": [
    "movie:497",
@@ -321,7 +321,7 @@
   "period": 23,
   "pick": "movie:1400837"
  },
- "genres/mystery": {
+ "all-genres/mystery": {
   "cover_style": 2,
   "history": [
    "movie:1083381",
