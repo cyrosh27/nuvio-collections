@@ -1023,24 +1023,6 @@
  },
  {
   "collection": "networks",
-  "slug": "hallmark-mystery",
-  "title": "Hallmark Mystery",
-  "style": "poster",
-  "path": "cinema/networks/hallmark-mystery-cover.jpg",
-  "wall": "cinema/networks/hallmark-mystery-backdrop.jpg",
-  "wall_rotate": false,
-  "logo": "raw.githubusercontent.com/ImKaptain/nuvio-art/main/art/networks/v2/cinematic-ghost/hallmark-mystery/hallmark-mystery-logo.png",
-  "source": {
-   "kind": "discover",
-   "media": "tv",
-   "animation": true,
-   "filters": {
-    "withNetworks": "2024"
-   }
-  }
- },
- {
-  "collection": "networks",
   "slug": "hbo",
   "title": "HBO",
   "style": "poster",
@@ -1215,7 +1197,7 @@
    "media": "tv",
    "animation": true,
    "filters": {
-    "withNetworks": "4586"
+    "withNetworks": "4519"
    }
   }
  },
@@ -1233,7 +1215,7 @@
    "media": "tv",
    "animation": true,
    "filters": {
-    "withNetworks": "1618"
+    "withNetworks": "3037"
    }
   }
  },
@@ -1251,7 +1233,7 @@
    "media": "tv",
    "animation": true,
    "filters": {
-    "withNetworks": "2470"
+    "withNetworks": "2444"
    }
   }
  },

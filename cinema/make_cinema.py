@@ -72,22 +72,22 @@ def fetch_bytes(url):
             time.sleep(2 * (attempt + 1))
 
 
-def results(entry):
+def results(entry, vote_steps=(500, 50, 0), pages=(1, 2)):
     """Popular TMDB results for the folder, best first."""
     src = entry["source"]
     media = src["media"]
     out = []
     if src["kind"] == "list":
-        for page in (1, 2):
+        for page in pages:
             out += get(src["path"], page=page).get("results", [])
     else:
         base = {PARAMS[k]: v for k, v in src.get("filters", {}).items() if k in PARAMS and v}
         animated = "16" in base.get("with_genres", "") or "210024" in base.get("with_keywords", "")
         if not animated and not src.get("animation") and entry["slug"] != "family":  # cartoons only in animated folders
             base["without_genres"] = ",".join(filter(None, [base.get("without_genres"), "16"]))
-        for min_votes in (500, 50, 0):  # relax when a niche genre has few titles
+        for min_votes in vote_steps:  # relax when a niche genre has few titles
             out = []
-            for page in (1, 2):
+            for page in pages:
                 out += get(f"discover/{media}", sort_by="popularity.desc", page=page,
                            **{"vote_count.gte": min_votes}, **base).get("results", [])
             if len([r for r in out if r.get("backdrop_path")]) >= 5:
@@ -153,7 +153,8 @@ def wall_ok(entry, st):
 
 
 def draw_wall(entry, st):
-    posters = list(dict.fromkeys(r["poster_path"] for r in results(entry) if r.get("poster_path")))
+    found = results(entry, vote_steps=(0,), pages=(1, 2, 3))
+    posters = list(dict.fromkeys(r["poster_path"] for r in found if r.get("poster_path")))
     if len(posters) < 8:
         raise RuntimeError(f"only {len(posters)} posters for the wall")
     title = None if entry.get("style") == "poster" else entry["title"]  # Nuvio shows the logo
@@ -297,6 +298,8 @@ def main():
             continue
         try:
             pool = candidates(entry)
+            if not pool:
+                raise RuntimeError("no titles with a picture")
             used = set(st["history"])
             pool = [c for c in pool if f"{c[0]}:{c[1]}" not in taken] or pool
             fresh = [c for c in pool if f"{c[0]}:{c[1]}" not in used]
