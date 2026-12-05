@@ -116,6 +116,14 @@
   "period": 23,
   "pick": "movie:281957"
  },
+ "discover/for-you": {
+  "history": [
+   "movie:1003596"
+  ],
+  "period": 23,
+  "pick": "movie:1003596",
+  "wall_style": 2
+ },
  "discover/new-movies": {
   "history": [
    "movie:1765072",
