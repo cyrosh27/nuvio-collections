@@ -1,218 +1,245 @@
 {
  "all-genres/animation": {
   "history": [
+   "movie:1084242",
    "movie:1204680",
    "movie:1084244"
   ],
   "period": 23,
-  "pick": "movie:1204680"
+  "pick": "movie:1084242"
  },
  "all-genres/anime": {
   "history": [
+   "movie:1218925",
    "movie:372058",
    "movie:129"
   ],
   "period": 23,
-  "pick": "movie:372058"
+  "pick": "movie:1218925"
  },
  "all-genres/crime": {
   "history": [
+   "movie:278",
    "movie:27205",
    "movie:155"
   ],
   "period": 23,
-  "pick": "movie:27205"
+  "pick": "movie:278"
  },
  "all-genres/documentary": {
   "history": [
+   "movie:656690",
    "movie:1022256",
    "movie:899082"
   ],
   "period": 23,
-  "pick": "movie:1022256"
+  "pick": "movie:656690"
  },
  "all-genres/family": {
   "history": [
-   "movie:772",
-   "movie:771"
-  ],
-  "period": 23,
-  "pick": "movie:772"
- },
- "all-genres/fantasy": {
-  "history": [
-   "movie:497",
-   "movie:1153576"
-  ],
-  "period": 23,
-  "pick": "movie:497"
- },
- "all-genres/history": {
-  "history": [
-   "movie:424",
-   "movie:872585"
-  ],
-  "period": 23,
-  "pick": "movie:424"
- },
- "all-genres/reality-tv": {
-  "history": [
-   "tv:14814",
-   "tv:45"
-  ],
-  "period": 23,
-  "pick": "tv:14814"
- },
- "all-genres/romance": {
-  "history": [
-   "movie:13",
-   "movie:597"
-  ],
-  "period": 23,
-  "pick": "movie:13"
- },
- "all-genres/romantic-comedy": {
-  "history": [
-   "movie:313369",
-   "movie:13"
-  ],
-  "period": 23,
-  "pick": "movie:313369"
- },
- "all-genres/stand-up-comedy": {
-  "history": [
-   "movie:1417677",
-   "movie:17159"
-  ],
-  "period": 23,
-  "pick": "movie:1417677"
- },
- "all-genres/war": {
-  "history": [
-   "movie:228150",
-   "movie:872585"
-  ],
-  "period": 23,
-  "pick": "movie:228150"
- },
- "all-genres/western": {
-  "history": [
-   "movie:6977",
-   "movie:68718"
-  ],
-  "period": 23,
-  "pick": "movie:6977"
- },
- "discover/new-movies": {
-  "history": [
-   "movie:969681",
-   "movie:1300968"
-  ],
-  "period": 23,
-  "pick": "movie:969681"
- },
- "discover/new-series": {
-  "history": [
-   "tv:456",
-   "tv:81723"
-  ],
-  "period": 23,
-  "pick": "tv:456"
- },
- "discover/top-movies": {
-  "history": [
-   "movie:771",
-   "movie:969681"
-  ],
-  "period": 23,
-  "pick": "movie:771"
- },
- "discover/top-series": {
-  "history": [
-   "tv:4057",
-   "tv:84773"
-  ],
-  "period": 23,
-  "pick": "tv:4057"
- },
- "discover/trending-movies": {
-  "history": [
-   "movie:1400940",
-   "movie:1003596"
-  ],
-  "period": 23,
-  "pick": "movie:1400940"
- },
- "discover/trending-tv": {
-  "history": [
-   "tv:171802",
-   "tv:294607"
-  ],
-  "period": 23,
-  "pick": "tv:171802"
- },
- "genres/action": {
-  "history": [
-   "movie:1153576",
-   "movie:1300968"
-  ],
-  "period": 23,
-  "pick": "movie:1153576"
- },
- "genres/adventure": {
-  "history": [
-   "movie:1368337",
-   "movie:1300968"
-  ],
-  "period": 23,
-  "pick": "movie:1368337"
- },
- "genres/comedy": {
-  "history": [
    "movie:1084244",
+   "movie:772",
    "movie:771"
   ],
   "period": 23,
   "pick": "movie:1084244"
  },
- "genres/drama": {
+ "all-genres/fantasy": {
   "history": [
-   "movie:278",
-   "movie:157336"
+   "movie:1368337",
+   "movie:497",
+   "movie:1153576"
   ],
   "period": 23,
-  "pick": "movie:278"
+  "pick": "movie:1368337"
  },
- "genres/horror": {
+ "all-genres/history": {
   "history": [
-   "movie:1423191",
-   "movie:1400940"
+   "movie:857",
+   "movie:424",
+   "movie:872585"
   ],
   "period": 23,
-  "pick": "movie:1423191"
+  "pick": "movie:857"
  },
- "genres/mystery": {
+ "all-genres/reality-tv": {
   "history": [
-   "movie:1084242",
-   "movie:414906"
+   "tv:154521",
+   "tv:14814",
+   "tv:45"
   ],
   "period": 23,
-  "pick": "movie:1084242"
+  "pick": "tv:154521"
  },
- "genres/science-fiction": {
+ "all-genres/romance": {
+  "history": [
+   "movie:313369",
+   "movie:13",
+   "movie:597"
+  ],
+  "period": 23,
+  "pick": "movie:313369"
+ },
+ "all-genres/romantic-comedy": {
+  "history": [
+   "movie:508",
+   "movie:313369",
+   "movie:13"
+  ],
+  "period": 23,
+  "pick": "movie:508"
+ },
+ "all-genres/stand-up-comedy": {
+  "history": [
+   "movie:823754",
+   "movie:1417677",
+   "movie:17159"
+  ],
+  "period": 23,
+  "pick": "movie:823754"
+ },
+ "all-genres/war": {
+  "history": [
+   "movie:424",
+   "movie:228150",
+   "movie:872585"
+  ],
+  "period": 23,
+  "pick": "movie:424"
+ },
+ "all-genres/western": {
+  "history": [
+   "movie:281957",
+   "movie:6977",
+   "movie:68718"
+  ],
+  "period": 23,
+  "pick": "movie:281957"
+ },
+ "discover/new-movies": {
+  "history": [
+   "movie:1137888",
+   "movie:969681",
+   "movie:1300968"
+  ],
+  "period": 23,
+  "pick": "movie:1137888"
+ },
+ "discover/new-series": {
+  "history": [
+   "tv:22980",
+   "tv:456",
+   "tv:81723"
+  ],
+  "period": 23,
+  "pick": "tv:22980"
+ },
+ "discover/top-movies": {
   "history": [
    "movie:755898",
-   "movie:1300968"
+   "movie:771",
+   "movie:969681"
   ],
   "period": 23,
   "pick": "movie:755898"
  },
+ "discover/top-series": {
+  "history": [
+   "tv:2691",
+   "tv:4057",
+   "tv:84773"
+  ],
+  "period": 23,
+  "pick": "tv:2691"
+ },
+ "discover/trending-movies": {
+  "history": [
+   "movie:1170608",
+   "movie:1400940",
+   "movie:1003596"
+  ],
+  "period": 23,
+  "pick": "movie:1170608"
+ },
+ "discover/trending-tv": {
+  "history": [
+   "tv:259909",
+   "tv:171802",
+   "tv:294607"
+  ],
+  "period": 23,
+  "pick": "tv:259909"
+ },
+ "genres/action": {
+  "history": [
+   "movie:969681",
+   "movie:1153576",
+   "movie:1300968"
+  ],
+  "period": 23,
+  "pick": "movie:969681"
+ },
+ "genres/adventure": {
+  "history": [
+   "movie:1263337",
+   "movie:1368337",
+   "movie:1300968"
+  ],
+  "period": 23,
+  "pick": "movie:1263337"
+ },
+ "genres/comedy": {
+  "history": [
+   "movie:772",
+   "movie:1084244",
+   "movie:771"
+  ],
+  "period": 23,
+  "pick": "movie:772"
+ },
+ "genres/drama": {
+  "history": [
+   "movie:238",
+   "movie:278",
+   "movie:157336"
+  ],
+  "period": 23,
+  "pick": "movie:238"
+ },
+ "genres/horror": {
+  "history": [
+   "movie:1339713",
+   "movie:1423191",
+   "movie:1400940"
+  ],
+  "period": 23,
+  "pick": "movie:1339713"
+ },
+ "genres/mystery": {
+  "history": [
+   "movie:1101383",
+   "movie:1084242",
+   "movie:414906"
+  ],
+  "period": 23,
+  "pick": "movie:1101383"
+ },
+ "genres/science-fiction": {
+  "history": [
+   "movie:1400940",
+   "movie:755898",
+   "movie:1300968"
+  ],
+  "period": 23,
+  "pick": "movie:1400940"
+ },
  "genres/thriller": {
   "history": [
+   "movie:155",
    "movie:1263337",
    "movie:1400940"
   ],
   "period": 23,
-  "pick": "movie:1263337"
+  "pick": "movie:155"
  }
 }
