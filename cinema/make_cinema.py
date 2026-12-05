@@ -33,6 +33,7 @@ PERIOD_DAYS = 14
 EPOCH = datetime.date(2026, 1, 5)  # a Monday
 HISTORY = 12                       # titles a folder must not reuse
 W, H = 960, 540
+WALL_STYLE = 2                     # bump to redraw every wall once
 
 # Nuvio filter names -> TMDB /discover parameters (the ones that matter for a picture)
 PARAMS = {"withGenres": "with_genres", "withoutGenres": "without_genres",
@@ -98,7 +99,7 @@ def candidates(entry):
             for r in results(entry) if r.get("backdrop_path")]
 
 
-def poster_wall(posters, dest, WW=1920, WH=1080):
+def poster_wall(posters, title, dest, WW=1920, WH=1080):
     """Slanted, staggered wall of posters fading into black on the left (same look as the
     streaming backdrops)."""
     pw, ph, gap, cols, rows = 210, 315, 18, 11, 7
@@ -120,17 +121,30 @@ def poster_wall(posters, dest, WW=1920, WH=1080):
     fade = Image.linear_gradient("L").rotate(-90).resize((WW, WH))  # 255 left -> 0 right
     fade = fade.point(lambda v: int(255 * max(0.0, (v / 255 - 0.3) / 0.7) ** 0.8))
     img = Image.composite(Image.new("RGB", (WW, WH), (8, 8, 10)), img, fade)
+    cx, cy = WW * 0.70, WH * 0.40
+    halo = Image.new("L", (WW, WH), 0)  # soft dark area so the title reads over busy posters
+    ImageDraw.Draw(halo).ellipse([cx - WW * 0.34, cy - WH * 0.20, cx + WW * 0.34, cy + WH * 0.20],
+                                 fill=170)
+    img = Image.composite(Image.new("RGB", (WW, WH), (0, 0, 0)), img,
+                          halo.filter(ImageFilter.GaussianBlur(90)))
+    draw_title(img, title, cx, cy, WW * 0.50, 128)  # where Nuvio shows the hero
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(".tmp.jpg")
     img.save(tmp, quality=86, optimize=True)
     os.replace(tmp, dest)
 
 
-def draw_wall(entry):
+def wall_ok(entry, st):
+    return "wall" not in entry or ((HERE.parent / entry["wall"]).exists()
+                                   and st.get("wall_style") == WALL_STYLE)
+
+
+def draw_wall(entry, st):
     posters = list(dict.fromkeys(r["poster_path"] for r in results(entry) if r.get("poster_path")))
     if len(posters) < 8:
         raise RuntimeError(f"only {len(posters)} posters for the wall")
-    poster_wall(posters[:40], HERE.parent / entry["wall"])
+    poster_wall(posters[:40], entry["title"], HERE.parent / entry["wall"])
+    st["wall_style"] = WALL_STYLE
 
 
 def textless_backdrop(media, tmdb_id, fallback):
@@ -142,6 +156,39 @@ def textless_backdrop(media, tmdb_id, fallback):
     except Exception:
         pass
     return fallback
+
+
+def draw_title(im, title, cx, cy, max_w, size):
+    """Cinema title: bold letter-spaced capitals with a soft shadow and a short line above,
+    centred on (cx, cy). Sizes scale from the 64 px cover title."""
+    text = title.upper()
+    k = size / 64
+    spacing = max(2, round(6 * k))
+    font = ImageFont.truetype(str(FONT), size)
+
+    def width(f, sp):
+        return sum(f.getlength(c) for c in text) + sp * (len(text) - 1)
+
+    while width(font, spacing) > max_w and size > 30:
+        size -= 2
+        spacing = max(2, size // 11)
+        font = ImageFont.truetype(str(FONT), size)
+    k = size / 64
+    x0, y = cx - width(font, spacing) / 2, cy - font.getmetrics()[0] / 2
+
+    shadow = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    sd, x = ImageDraw.Draw(shadow), x0
+    for c in text:
+        sd.text((x, y + 3 * k), c, font=font, fill=(0, 0, 0, 200))
+        x += font.getlength(c) + spacing
+    shadow = shadow.filter(ImageFilter.GaussianBlur(6 * k))
+    im.paste(shadow, (0, 0), shadow)
+    d, x = ImageDraw.Draw(im), x0
+    for c in text:
+        d.text((x, y), c, font=font, fill=(245, 245, 245))
+        x += font.getlength(c) + spacing
+    d.line([(cx - 14 * k, y - 16 * k), (cx + 14 * k, y - 16 * k)], fill=(230, 230, 230),
+           width=max(2, round(2 * k)))
 
 
 def draw(photo_bytes, title, dest):
@@ -157,31 +204,7 @@ def draw(photo_bytes, title, dest):
     vignette = vignette.filter(ImageFilter.GaussianBlur(120))
     im = Image.composite(im, Image.blend(im, black, 0.65), vignette)
 
-    text = title.upper()
-    size, spacing = 64, 6
-    font = ImageFont.truetype(str(FONT), size)
-
-    def width(f, sp):
-        return sum(f.getlength(c) for c in text) + sp * (len(text) - 1)
-
-    while width(font, spacing) > W * 0.84 and size > 30:
-        size -= 2
-        spacing = max(2, size // 11)
-        font = ImageFont.truetype(str(FONT), size)
-    x0, y = (W - width(font, spacing)) / 2, (H - font.getmetrics()[0]) / 2
-
-    shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    sd, x = ImageDraw.Draw(shadow), x0
-    for c in text:
-        sd.text((x, y + 3), c, font=font, fill=(0, 0, 0, 200))
-        x += font.getlength(c) + spacing
-    shadow = shadow.filter(ImageFilter.GaussianBlur(6))
-    im.paste(shadow, (0, 0), shadow)
-    d, x = ImageDraw.Draw(im), x0
-    for c in text:
-        d.text((x, y), c, font=font, fill=(245, 245, 245))
-        x += font.getlength(c) + spacing
-    d.line([(W / 2 - 14, y - 16), (W / 2 + 14, y - 16)], fill=(230, 230, 230), width=2)
+    draw_title(im, title, W / 2, H / 2, W * 0.84, 64)
 
     dest.parent.mkdir(parents=True, exist_ok=True)
     tmp = dest.with_suffix(".tmp.jpg")
@@ -204,7 +227,7 @@ def main():
         st = state.get(f"{entry['collection']}/{entry['slug']}", {})
         return (args.force or st.get("period") != period
                 or not (HERE.parent / entry["path"]).exists()
-                or ("wall" in entry and not (HERE.parent / entry["wall"]).exists()))
+                or not wall_ok(entry, st))
 
     # a picture is used by one folder only: keep the picks of folders that stay as they are
     taken = {state[f"{e['collection']}/{e['slug']}"].get("pick") for e in spec
@@ -223,8 +246,7 @@ def main():
             used = set(st["history"])
             pool = [c for c in pool if f"{c[0]}:{c[1]}" not in taken] or pool
             fresh = [c for c in pool if f"{c[0]}:{c[1]}" not in used]
-            wall_ok = "wall" not in entry or (HERE.parent / entry["wall"]).exists()
-            if not fresh and dest.exists() and wall_ok and not args.force:
+            if not fresh and dest.exists() and wall_ok(entry, st) and not args.force:
                 st["period"] = period  # nothing new to show: keep the current cover
                 taken.add(st.get("pick"))
                 continue
@@ -234,9 +256,9 @@ def main():
                 draw(fetch_bytes(IMG + path), entry["title"], dest)
                 changed += 1
                 if "wall" in entry:
-                    draw_wall(entry)
-            elif "wall" in entry and not (HERE.parent / entry["wall"]).exists():
-                draw_wall(entry)
+                    draw_wall(entry, st)
+            elif not wall_ok(entry, st):
+                draw_wall(entry, st)
             st.update(period=period, pick=f"{media}:{tmdb_id}")
             taken.add(st["pick"])
             st["history"] = ([st["pick"]] + [h for h in st["history"] if h != st["pick"]])[:HISTORY]
