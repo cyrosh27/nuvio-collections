@@ -285,7 +285,12 @@
   "wall_style": 2
  },
  "networks/adult-swim": {
-  "history": []
+  "history": [
+   "tv:60625"
+  ],
+  "period": 23,
+  "pick": "tv:60625",
+  "wall_style": 2
  },
  "networks/amc": {
   "history": [
@@ -312,7 +317,12 @@
   "wall_style": 2
  },
  "networks/bbc-four": {
-  "history": []
+  "history": [
+   "tv:1554"
+  ],
+  "period": 23,
+  "pick": "tv:1554",
+  "wall_style": 2
  },
  "networks/bbc-one": {
   "history": [
@@ -339,7 +349,12 @@
   "wall_style": 2
  },
  "networks/bet": {
-  "history": []
+  "history": [
+   "tv:3690"
+  ],
+  "period": 23,
+  "pick": "tv:3690",
+  "wall_style": 2
  },
  "networks/bravo": {
   "history": [
@@ -406,10 +421,20 @@
   "wall_style": 2
  },
  "networks/comedy-central": {
-  "history": []
+  "history": [
+   "tv:2224"
+  ],
+  "period": 23,
+  "pick": "tv:2224",
+  "wall_style": 2
  },
  "networks/cooking-channel": {
-  "history": []
+  "history": [
+   "tv:226658"
+  ],
+  "period": 23,
+  "pick": "tv:226658",
+  "wall_style": 2
  },
  "networks/ctv": {
   "history": [
@@ -492,7 +517,12 @@
   "wall_style": 2
  },
  "networks/freeform": {
-  "history": []
+  "history": [
+   "tv:31917"
+  ],
+  "period": 23,
+  "pick": "tv:31917",
+  "wall_style": 2
  },
  "networks/fx": {
   "history": [
@@ -562,7 +592,12 @@
   "wall_style": 2
  },
  "networks/itv": {
-  "history": []
+  "history": [
+   "tv:790"
+  ],
+  "period": 23,
+  "pick": "tv:790",
+  "wall_style": 2
  },
  "networks/itv2": {
   "history": [
@@ -589,13 +624,23 @@
   "wall_style": 2
  },
  "networks/magnolia-network": {
-  "history": []
+  "history": [
+   "tv:69898"
+  ],
+  "period": 23,
+  "pick": "tv:69898",
+  "wall_style": 2
  },
  "networks/metv": {
   "history": []
  },
  "networks/motortrend": {
-  "history": []
+  "history": [
+   "tv:10710"
+  ],
+  "period": 23,
+  "pick": "tv:10710",
+  "wall_style": 2
  },
  "networks/mtv": {
   "history": [
@@ -638,7 +683,12 @@
   "wall_style": 2
  },
  "networks/own": {
-  "history": []
+  "history": [
+   "tv:46441"
+  ],
+  "period": 23,
+  "pick": "tv:46441",
+  "wall_style": 2
  },
  "networks/oxygen": {
   "history": [
@@ -649,7 +699,12 @@
   "wall_style": 2
  },
  "networks/paramount-network": {
-  "history": []
+  "history": [
+   "tv:73586"
+  ],
+  "period": 23,
+  "pick": "tv:73586",
+  "wall_style": 2
  },
  "networks/pbs": {
   "history": [
@@ -700,10 +755,20 @@
   "wall_style": 2
  },
  "networks/starz": {
-  "history": []
+  "history": [
+   "tv:56570"
+  ],
+  "period": 23,
+  "pick": "tv:56570",
+  "wall_style": 2
  },
  "networks/sundance-tv": {
-  "history": []
+  "history": [
+   "tv:46619"
+  ],
+  "period": 23,
+  "pick": "tv:46619",
+  "wall_style": 2
  },
  "networks/syfy": {
   "history": [
@@ -730,7 +795,12 @@
   "wall_style": 2
  },
  "networks/tlc": {
-  "history": []
+  "history": [
+   "tv:11105"
+  ],
+  "period": 23,
+  "pick": "tv:11105",
+  "wall_style": 2
  },
  "networks/tnt": {
   "history": [
@@ -749,10 +819,20 @@
   "wall_style": 2
  },
  "networks/travel-channel": {
-  "history": []
+  "history": [
+   "tv:17937"
+  ],
+  "period": 23,
+  "pick": "tv:17937",
+  "wall_style": 2
  },
  "networks/trutv": {
-  "history": []
+  "history": [
+   "tv:59186"
+  ],
+  "period": 23,
+  "pick": "tv:59186",
+  "wall_style": 2
  },
  "networks/tv-land": {
   "history": [
