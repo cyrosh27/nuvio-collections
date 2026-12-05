@@ -155,7 +155,7 @@ def wall_ok(entry, st):
 def draw_wall(entry, st):
     found = results(entry, vote_steps=(0,), pages=(1, 2, 3))
     posters = list(dict.fromkeys(r["poster_path"] for r in found if r.get("poster_path")))
-    if len(posters) < 8:
+    if len(posters) < 4:
         raise RuntimeError(f"only {len(posters)} posters for the wall")
     title = None if entry.get("style") == "poster" else entry["title"]  # Nuvio shows the logo
     poster_wall(posters[:40], title, HERE.parent / entry["wall"])
