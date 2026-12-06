@@ -498,6 +498,15 @@
   "pick": "movie:354912",
   "wall_style": 3
  },
+ "kids-genres/natal": {
+  "cover_style": 2,
+  "history": [
+   "movie:10719"
+  ],
+  "period": 23,
+  "pick": "movie:10719",
+  "wall_style": 3
+ },
  "kids-genres/princesas": {
   "cover_style": 2,
   "history": [
