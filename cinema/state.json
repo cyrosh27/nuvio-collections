@@ -444,6 +444,15 @@
   "pick": "movie:1204680",
   "wall_style": 3
  },
+ "kids-genres/classicos": {
+  "cover_style": 2,
+  "history": [
+   "movie:129"
+  ],
+  "period": 23,
+  "pick": "movie:129",
+  "wall_style": 3
+ },
  "kids-genres/comedia": {
   "cover_style": 2,
   "history": [
@@ -471,6 +480,15 @@
   "pick": "movie:1184918",
   "wall_style": 3
  },
+ "kids-genres/marvel": {
+  "cover_style": 2,
+  "history": [
+   "movie:569094"
+  ],
+  "period": 23,
+  "pick": "movie:569094",
+  "wall_style": 3
+ },
  "kids-genres/musical": {
   "cover_style": 2,
   "history": [
@@ -478,6 +496,15 @@
   ],
   "period": 23,
   "pick": "movie:354912",
+  "wall_style": 3
+ },
+ "kids-genres/princesas": {
+  "cover_style": 2,
+  "history": [
+   "movie:808"
+  ],
+  "period": 23,
+  "pick": "movie:808",
   "wall_style": 3
  },
  "kids-genres/super-herois": {
