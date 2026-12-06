@@ -1,4 +1,15 @@
 {
+ "all-genres/adventure": {
+  "cover_style": 2,
+  "history": [
+   "movie:969681",
+   "movie:1263337",
+   "movie:1368337",
+   "movie:1300968"
+  ],
+  "period": 23,
+  "pick": "movie:969681"
+ },
  "all-genres/animation": {
   "cover_style": 2,
   "history": [
@@ -43,6 +54,17 @@
   "period": 23,
   "pick": "movie:691179"
  },
+ "all-genres/drama": {
+  "cover_style": 2,
+  "history": [
+   "movie:497",
+   "movie:238",
+   "movie:278",
+   "movie:157336"
+  ],
+  "period": 23,
+  "pick": "movie:497"
+ },
  "all-genres/family": {
   "cover_style": 2,
   "history": [
@@ -83,6 +105,17 @@
   ],
   "period": 23,
   "pick": "movie:936075"
+ },
+ "all-genres/mystery": {
+  "cover_style": 2,
+  "history": [
+   "movie:1083381",
+   "movie:1101383",
+   "movie:1084242",
+   "movie:414906"
+  ],
+  "period": 23,
+  "pick": "movie:1083381"
  },
  "all-genres/reality-tv": {
   "cover_style": 2,
@@ -277,17 +310,6 @@
   "period": 23,
   "pick": "movie:1726"
  },
- "all-genres/adventure": {
-  "cover_style": 2,
-  "history": [
-   "movie:969681",
-   "movie:1263337",
-   "movie:1368337",
-   "movie:1300968"
-  ],
-  "period": 23,
-  "pick": "movie:969681"
- },
  "genres/comedy": {
   "cover_style": 2,
   "history": [
@@ -299,17 +321,6 @@
   "period": 23,
   "pick": "movie:680"
  },
- "all-genres/drama": {
-  "cover_style": 2,
-  "history": [
-   "movie:497",
-   "movie:238",
-   "movie:278",
-   "movie:157336"
-  ],
-  "period": 23,
-  "pick": "movie:497"
- },
  "genres/horror": {
   "cover_style": 2,
   "history": [
@@ -320,17 +331,6 @@
   ],
   "period": 23,
   "pick": "movie:1400837"
- },
- "all-genres/mystery": {
-  "cover_style": 2,
-  "history": [
-   "movie:1083381",
-   "movie:1101383",
-   "movie:1084242",
-   "movie:414906"
-  ],
-  "period": 23,
-  "pick": "movie:1083381"
  },
  "genres/science-fiction": {
   "cover_style": 2,
@@ -353,6 +353,141 @@
   ],
   "period": 23,
   "pick": "movie:755898"
+ },
+ "kids-discover/filmes-em-alta": {
+  "cover_style": "2-fill",
+  "history": [
+   "movie:1084244"
+  ],
+  "period": 23,
+  "pick": "movie:1084244",
+  "wall_style": 3
+ },
+ "kids-discover/filmes-novos": {
+  "cover_style": "2-fill",
+  "history": [
+   "movie:772"
+  ],
+  "period": 23,
+  "pick": "movie:772",
+  "wall_style": 3
+ },
+ "kids-discover/para-ti": {
+  "cover_style": "2-fill",
+  "history": [
+   "movie:771"
+  ],
+  "period": 23,
+  "pick": "movie:771",
+  "wall_style": 3
+ },
+ "kids-discover/series-em-alta": {
+  "cover_style": "2-fill",
+  "history": [
+   "tv:51817"
+  ],
+  "period": 23,
+  "pick": "tv:51817",
+  "wall_style": 3
+ },
+ "kids-discover/series-novas": {
+  "cover_style": "2-fill",
+  "history": [
+   "tv:65334"
+  ],
+  "period": 23,
+  "pick": "tv:65334",
+  "wall_style": 3
+ },
+ "kids-discover/top-filmes": {
+  "cover_style": "2-fill",
+  "history": [
+   "movie:8871"
+  ],
+  "period": 23,
+  "pick": "movie:8871",
+  "wall_style": 3
+ },
+ "kids-discover/top-series": {
+  "cover_style": "2-fill",
+  "history": [
+   "tv:57532"
+  ],
+  "period": 23,
+  "pick": "tv:57532",
+  "wall_style": 3
+ },
+ "kids-genres/acao": {
+  "cover_style": 2,
+  "history": [
+   "movie:177572"
+  ],
+  "period": 23,
+  "pick": "movie:177572",
+  "wall_style": 3
+ },
+ "kids-genres/animacao": {
+  "cover_style": 2,
+  "history": [
+   "movie:360920"
+  ],
+  "period": 23,
+  "pick": "movie:360920",
+  "wall_style": 3
+ },
+ "kids-genres/aventura": {
+  "cover_style": 2,
+  "history": [
+   "movie:1204680"
+  ],
+  "period": 23,
+  "pick": "movie:1204680",
+  "wall_style": 3
+ },
+ "kids-genres/comedia": {
+  "cover_style": 2,
+  "history": [
+   "movie:1226863"
+  ],
+  "period": 23,
+  "pick": "movie:1226863",
+  "wall_style": 3
+ },
+ "kids-genres/fantasia": {
+  "cover_style": 2,
+  "history": [
+   "movie:1315772"
+  ],
+  "period": 23,
+  "pick": "movie:1315772",
+  "wall_style": 3
+ },
+ "kids-genres/ficcao-cientifica": {
+  "cover_style": 2,
+  "history": [
+   "movie:1184918"
+  ],
+  "period": 23,
+  "pick": "movie:1184918",
+  "wall_style": 3
+ },
+ "kids-genres/musical": {
+  "cover_style": 2,
+  "history": [
+   "movie:354912"
+  ],
+  "period": 23,
+  "pick": "movie:354912",
+  "wall_style": 3
+ },
+ "kids-genres/super-herois": {
+  "cover_style": 2,
+  "history": [
+   "movie:9806"
+  ],
+  "period": 23,
+  "pick": "movie:9806",
+  "wall_style": 3
  },
  "networks/a-e": {
   "history": [
