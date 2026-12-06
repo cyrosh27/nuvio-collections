@@ -1905,9 +1905,7 @@
    "media": "movie",
    "filters": {
     "withGenres": "10751",
-    "withoutGenres": "27,53,80,10752,99",
-    "withoutKeywords": "210024",
-    "voteCountGte": 5
+    "withoutGenres": "27,53,80,10752,99"
    },
    "animation": true
   },
@@ -1925,10 +1923,7 @@
    "kind": "discover",
    "media": "tv",
    "filters": {
-    "withGenres": "10762",
-    "withoutGenres": "80,10768,10764,10767,10763,10766,99",
-    "withoutKeywords": "210024",
-    "voteCountGte": 2
+    "withGenres": "10762"
    },
    "animation": true
   },
@@ -1947,9 +1942,7 @@
    "media": "movie",
    "filters": {
     "withGenres": "10751",
-    "withoutGenres": "27,53,80,10752,99",
-    "withoutKeywords": "210024",
-    "voteCountGte": 20
+    "withoutGenres": "27,53,80,10752,99"
    },
    "animation": true
   },
@@ -1967,10 +1960,7 @@
    "kind": "discover",
    "media": "tv",
    "filters": {
-    "withGenres": "10762",
-    "withoutGenres": "80,10768,10764,10767,10763,10766,99",
-    "withoutKeywords": "210024",
-    "voteCountGte": 5
+    "withGenres": "10762"
    },
    "animation": true
   },
@@ -1989,11 +1979,7 @@
    "media": "movie",
    "filters": {
     "withGenres": "10751",
-    "withoutGenres": "27,53,80,10752,99",
-    "withoutKeywords": "210024",
-    "voteCountGte": 20,
-    "watchRegion": "PT",
-    "withWatchProviders": "8|119|1899|337|350|1773"
+    "withoutGenres": "27,53,80,10752,99"
    },
    "animation": true
   },
@@ -2011,12 +1997,7 @@
    "kind": "discover",
    "media": "tv",
    "filters": {
-    "withGenres": "10762",
-    "withoutGenres": "80,10768,10764,10767,10763,10766,99",
-    "withoutKeywords": "210024",
-    "voteCountGte": 5,
-    "watchRegion": "PT",
-    "withWatchProviders": "8|119|1899|337|350|1773"
+    "withGenres": "10762"
    },
    "animation": true
   },
@@ -2034,10 +2015,8 @@
    "kind": "discover",
    "media": "movie",
    "filters": {
-    "withGenres": "10751,28",
     "withoutGenres": "27,53,80,10752,99",
-    "withoutKeywords": "210024",
-    "voteCountGte": 20
+    "withGenres": "28"
    },
    "animation": true
   },
@@ -2054,10 +2033,8 @@
    "kind": "discover",
    "media": "movie",
    "filters": {
-    "withGenres": "10751,12",
     "withoutGenres": "27,53,80,10752,99",
-    "withoutKeywords": "210024",
-    "voteCountGte": 20
+    "withGenres": "12"
    },
    "animation": true
   },
@@ -2074,10 +2051,8 @@
    "kind": "discover",
    "media": "movie",
    "filters": {
-    "withGenres": "10751,16",
     "withoutGenres": "27,53,80,10752,99",
-    "withoutKeywords": "210024",
-    "voteCountGte": 20
+    "withGenres": "16"
    },
    "animation": true
   },
@@ -2094,10 +2069,8 @@
    "kind": "discover",
    "media": "movie",
    "filters": {
-    "withGenres": "10751,35",
     "withoutGenres": "27,53,80,10752,99",
-    "withoutKeywords": "210024",
-    "voteCountGte": 20
+    "withGenres": "10751,35"
    },
    "animation": true
   },
@@ -2114,10 +2087,8 @@
    "kind": "discover",
    "media": "movie",
    "filters": {
-    "withGenres": "10751,14",
     "withoutGenres": "27,53,80,10752,99",
-    "withoutKeywords": "210024",
-    "voteCountGte": 20
+    "withGenres": "14"
    },
    "animation": true
   },
@@ -2134,10 +2105,8 @@
    "kind": "discover",
    "media": "movie",
    "filters": {
-    "withGenres": "10751,878",
     "withoutGenres": "27,53,80,10752,99",
-    "withoutKeywords": "210024",
-    "voteCountGte": 20
+    "withGenres": "878"
    },
    "animation": true
   },
@@ -2154,10 +2123,8 @@
    "kind": "discover",
    "media": "movie",
    "filters": {
-    "withGenres": "10751,10402",
     "withoutGenres": "27,53,80,10752,99",
-    "withoutKeywords": "210024",
-    "voteCountGte": 20
+    "withGenres": "10751,10402"
    },
    "animation": true
   },
@@ -2174,16 +2141,69 @@
    "kind": "discover",
    "media": "movie",
    "filters": {
-    "withGenres": "10751",
     "withoutGenres": "27,53,80,10752,99",
-    "withoutKeywords": "210024",
-    "voteCountGte": 20,
-    "withKeywords": "9715"
+    "withKeywords": "9715",
+    "withGenres": "16"
    },
    "animation": true
   },
   "title_logo": "cinema/kids-genres/super-herois-logo.png",
   "logo_word": "COLEÇÕES",
   "wall": "cinema/kids-genres/super-herois-backdrop.jpg"
+ },
+ {
+  "collection": "kids-genres",
+  "slug": "princesas",
+  "title": "Princesas",
+  "path": "cinema/kids-genres/princesas-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withoutGenres": "27,53,80,10752,99",
+    "withKeywords": "7376"
+   },
+   "animation": true
+  },
+  "title_logo": "cinema/kids-genres/princesas-logo.png",
+  "logo_word": "COLEÇÕES",
+  "wall": "cinema/kids-genres/princesas-backdrop.jpg"
+ },
+ {
+  "collection": "kids-genres",
+  "slug": "classicos",
+  "title": "Clássicos",
+  "path": "cinema/kids-genres/classicos-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withoutGenres": "27,53,80,10752,99",
+    "withGenres": "16,10751"
+   },
+   "animation": true
+  },
+  "title_logo": "cinema/kids-genres/classicos-logo.png",
+  "logo_word": "COLEÇÕES",
+  "wall": "cinema/kids-genres/classicos-backdrop.jpg"
+ },
+ {
+  "collection": "kids-genres",
+  "slug": "marvel",
+  "title": "Marvel",
+  "path": "cinema/kids-genres/marvel-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withoutGenres": "27,53,80,10752,99",
+    "withCompanies": "420|13252|7505",
+    "withGenres": "16"
+   },
+   "animation": true
+  },
+  "title_logo": "cinema/kids-genres/marvel-logo.png",
+  "logo_word": "COLEÇÕES",
+  "wall": "cinema/kids-genres/marvel-backdrop.jpg"
  }
 ]
