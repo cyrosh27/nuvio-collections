@@ -211,7 +211,7 @@ def draw_title(im, title, cx, cy, max_w, size, align="center"):
                width=max(2, round(2 * k)))
 
 
-def draw_logo(title, dest, size=160):
+def draw_logo(title, dest, size=160, logo_word="COLLECTIONS"):
     """Transparent title logo for the Nuvio hero, Kaptain's look: the folder title in
     letter-spaced serif capitals, a thin line with a diamond in the middle, and "COLLECTIONS"
     in small spaced capitals under it. The title always stays on one line."""
@@ -228,7 +228,7 @@ def draw_logo(title, dest, size=160):
     layouts = [[" ".join(words)]]
 
     def block(lines):
-        w = max(max(width(t) for t in lines), width("COLLECTIONS", small, round(size * 0.12)))
+        w = max(max(width(t) for t in lines), width(logo_word, small, round(size * 0.12)))
         return w, line_h * len(lines) + extra
 
     def shown(lines):  # glyph height on the TV for this layout
@@ -263,7 +263,7 @@ def draw_logo(title, dest, size=160):
         d.line([(bx + side * r * 0.4, y - r * 0.6), (bx - side * r * 0.2, y),
                 (bx + side * r * 0.4, y + r * 0.6)], fill=white, width=t)
     # "COLLECTIONS", spaced out to the width of the block
-    word = "COLLECTIONS"
+    word = logo_word
     letters = sum(small.getlength(c) for c in word)
     sp = (w * 0.94 - letters) / (len(word) - 1)
     x, yy = pad + w * 0.03, y + round(size * 0.28) - small.getbbox("C")[1]
@@ -400,7 +400,8 @@ def main():
     spec = json.loads(SPEC.read_text(encoding="utf-8"))
     for entry in spec:  # title logos depend only on the title: draw the missing ones
         if entry.get("title_logo") and not (HERE.parent / entry["title_logo"]).exists():
-            draw_logo(entry["title"], HERE.parent / entry["title_logo"])
+            draw_logo(entry["title"], HERE.parent / entry["title_logo"],
+                      logo_word=entry.get("logo_word", "COLLECTIONS"))
     if args.logos:
         return
     state = json.loads(STATE.read_text(encoding="utf-8")) if STATE.exists() else {}

@@ -1875,5 +1875,315 @@
     "withNetworks": "448"
    }
   }
+ },
+ {
+  "collection": "kids-discover",
+  "slug": "para-ti",
+  "title": "Para Ti",
+  "path": "cinema/kids-discover/para-ti-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "10751",
+    "withoutGenres": "27,53,80,10752,99"
+   },
+   "animation": true
+  },
+  "title_logo": "cinema/kids-discover/para-ti-logo.png",
+  "logo_word": "COLEÇÕES",
+  "cover": "fill",
+  "wall": "cinema/kids-discover/para-ti-backdrop.jpg"
+ },
+ {
+  "collection": "kids-discover",
+  "slug": "filmes-novos",
+  "title": "Filmes Novos",
+  "path": "cinema/kids-discover/filmes-novos-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "10751",
+    "withoutGenres": "27,53,80,10752,99",
+    "withoutKeywords": "210024",
+    "voteCountGte": 5
+   },
+   "animation": true
+  },
+  "title_logo": "cinema/kids-discover/filmes-novos-logo.png",
+  "logo_word": "COLEÇÕES",
+  "cover": "fill",
+  "wall": "cinema/kids-discover/filmes-novos-backdrop.jpg"
+ },
+ {
+  "collection": "kids-discover",
+  "slug": "series-novas",
+  "title": "Séries Novas",
+  "path": "cinema/kids-discover/series-novas-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "filters": {
+    "withGenres": "10762",
+    "withoutGenres": "80,10768,10764,10767,10763,10766,99",
+    "withoutKeywords": "210024",
+    "voteCountGte": 2
+   },
+   "animation": true
+  },
+  "title_logo": "cinema/kids-discover/series-novas-logo.png",
+  "logo_word": "COLEÇÕES",
+  "cover": "fill",
+  "wall": "cinema/kids-discover/series-novas-backdrop.jpg"
+ },
+ {
+  "collection": "kids-discover",
+  "slug": "filmes-em-alta",
+  "title": "Filmes em Alta",
+  "path": "cinema/kids-discover/filmes-em-alta-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "10751",
+    "withoutGenres": "27,53,80,10752,99",
+    "withoutKeywords": "210024",
+    "voteCountGte": 20
+   },
+   "animation": true
+  },
+  "title_logo": "cinema/kids-discover/filmes-em-alta-logo.png",
+  "logo_word": "COLEÇÕES",
+  "cover": "fill",
+  "wall": "cinema/kids-discover/filmes-em-alta-backdrop.jpg"
+ },
+ {
+  "collection": "kids-discover",
+  "slug": "series-em-alta",
+  "title": "Séries em Alta",
+  "path": "cinema/kids-discover/series-em-alta-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "filters": {
+    "withGenres": "10762",
+    "withoutGenres": "80,10768,10764,10767,10763,10766,99",
+    "withoutKeywords": "210024",
+    "voteCountGte": 5
+   },
+   "animation": true
+  },
+  "title_logo": "cinema/kids-discover/series-em-alta-logo.png",
+  "logo_word": "COLEÇÕES",
+  "cover": "fill",
+  "wall": "cinema/kids-discover/series-em-alta-backdrop.jpg"
+ },
+ {
+  "collection": "kids-discover",
+  "slug": "top-filmes",
+  "title": "Top Filmes",
+  "path": "cinema/kids-discover/top-filmes-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "10751",
+    "withoutGenres": "27,53,80,10752,99",
+    "withoutKeywords": "210024",
+    "voteCountGte": 20,
+    "watchRegion": "PT",
+    "withWatchProviders": "8|119|1899|337|350|1773"
+   },
+   "animation": true
+  },
+  "title_logo": "cinema/kids-discover/top-filmes-logo.png",
+  "logo_word": "COLEÇÕES",
+  "cover": "fill",
+  "wall": "cinema/kids-discover/top-filmes-backdrop.jpg"
+ },
+ {
+  "collection": "kids-discover",
+  "slug": "top-series",
+  "title": "Top Séries",
+  "path": "cinema/kids-discover/top-series-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "tv",
+   "filters": {
+    "withGenres": "10762",
+    "withoutGenres": "80,10768,10764,10767,10763,10766,99",
+    "withoutKeywords": "210024",
+    "voteCountGte": 5,
+    "watchRegion": "PT",
+    "withWatchProviders": "8|119|1899|337|350|1773"
+   },
+   "animation": true
+  },
+  "title_logo": "cinema/kids-discover/top-series-logo.png",
+  "logo_word": "COLEÇÕES",
+  "cover": "fill",
+  "wall": "cinema/kids-discover/top-series-backdrop.jpg"
+ },
+ {
+  "collection": "kids-genres",
+  "slug": "acao",
+  "title": "Ação",
+  "path": "cinema/kids-genres/acao-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "10751,28",
+    "withoutGenres": "27,53,80,10752,99",
+    "withoutKeywords": "210024",
+    "voteCountGte": 20
+   },
+   "animation": true
+  },
+  "title_logo": "cinema/kids-genres/acao-logo.png",
+  "logo_word": "COLEÇÕES",
+  "wall": "cinema/kids-genres/acao-backdrop.jpg"
+ },
+ {
+  "collection": "kids-genres",
+  "slug": "aventura",
+  "title": "Aventura",
+  "path": "cinema/kids-genres/aventura-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "10751,12",
+    "withoutGenres": "27,53,80,10752,99",
+    "withoutKeywords": "210024",
+    "voteCountGte": 20
+   },
+   "animation": true
+  },
+  "title_logo": "cinema/kids-genres/aventura-logo.png",
+  "logo_word": "COLEÇÕES",
+  "wall": "cinema/kids-genres/aventura-backdrop.jpg"
+ },
+ {
+  "collection": "kids-genres",
+  "slug": "animacao",
+  "title": "Animação",
+  "path": "cinema/kids-genres/animacao-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "10751,16",
+    "withoutGenres": "27,53,80,10752,99",
+    "withoutKeywords": "210024",
+    "voteCountGte": 20
+   },
+   "animation": true
+  },
+  "title_logo": "cinema/kids-genres/animacao-logo.png",
+  "logo_word": "COLEÇÕES",
+  "wall": "cinema/kids-genres/animacao-backdrop.jpg"
+ },
+ {
+  "collection": "kids-genres",
+  "slug": "comedia",
+  "title": "Comédia",
+  "path": "cinema/kids-genres/comedia-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "10751,35",
+    "withoutGenres": "27,53,80,10752,99",
+    "withoutKeywords": "210024",
+    "voteCountGte": 20
+   },
+   "animation": true
+  },
+  "title_logo": "cinema/kids-genres/comedia-logo.png",
+  "logo_word": "COLEÇÕES",
+  "wall": "cinema/kids-genres/comedia-backdrop.jpg"
+ },
+ {
+  "collection": "kids-genres",
+  "slug": "fantasia",
+  "title": "Fantasia",
+  "path": "cinema/kids-genres/fantasia-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "10751,14",
+    "withoutGenres": "27,53,80,10752,99",
+    "withoutKeywords": "210024",
+    "voteCountGte": 20
+   },
+   "animation": true
+  },
+  "title_logo": "cinema/kids-genres/fantasia-logo.png",
+  "logo_word": "COLEÇÕES",
+  "wall": "cinema/kids-genres/fantasia-backdrop.jpg"
+ },
+ {
+  "collection": "kids-genres",
+  "slug": "ficcao-cientifica",
+  "title": "Ficção Científica",
+  "path": "cinema/kids-genres/ficcao-cientifica-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "10751,878",
+    "withoutGenres": "27,53,80,10752,99",
+    "withoutKeywords": "210024",
+    "voteCountGte": 20
+   },
+   "animation": true
+  },
+  "title_logo": "cinema/kids-genres/ficcao-cientifica-logo.png",
+  "logo_word": "COLEÇÕES",
+  "wall": "cinema/kids-genres/ficcao-cientifica-backdrop.jpg"
+ },
+ {
+  "collection": "kids-genres",
+  "slug": "musical",
+  "title": "Musical",
+  "path": "cinema/kids-genres/musical-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "10751,10402",
+    "withoutGenres": "27,53,80,10752,99",
+    "withoutKeywords": "210024",
+    "voteCountGte": 20
+   },
+   "animation": true
+  },
+  "title_logo": "cinema/kids-genres/musical-logo.png",
+  "logo_word": "COLEÇÕES",
+  "wall": "cinema/kids-genres/musical-backdrop.jpg"
+ },
+ {
+  "collection": "kids-genres",
+  "slug": "super-herois",
+  "title": "Super-heróis",
+  "path": "cinema/kids-genres/super-herois-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withGenres": "10751",
+    "withoutGenres": "27,53,80,10752,99",
+    "withoutKeywords": "210024",
+    "voteCountGte": 20,
+    "withKeywords": "9715"
+   },
+   "animation": true
+  },
+  "title_logo": "cinema/kids-genres/super-herois-logo.png",
+  "logo_word": "COLEÇÕES",
+  "wall": "cinema/kids-genres/super-herois-backdrop.jpg"
  }
 ]
