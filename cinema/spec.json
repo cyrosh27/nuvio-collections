@@ -2205,5 +2205,24 @@
   "title_logo": "cinema/kids-genres/marvel-logo.png",
   "logo_word": "COLEÇÕES",
   "wall": "cinema/kids-genres/marvel-backdrop.jpg"
+ },
+ {
+  "collection": "kids-genres",
+  "slug": "natal",
+  "title": "Natal",
+  "path": "cinema/kids-genres/natal-cover.jpg",
+  "source": {
+   "kind": "discover",
+   "media": "movie",
+   "filters": {
+    "withoutGenres": "27,53,80,10752,99",
+    "withKeywords": "207317",
+    "withGenres": "10751"
+   },
+   "animation": true
+  },
+  "title_logo": "cinema/kids-genres/natal-logo.png",
+  "logo_word": "COLEÇÕES",
+  "wall": "cinema/kids-genres/natal-backdrop.jpg"
  }
 ]
